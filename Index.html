@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1455c0">
+<meta name="description" content="VELORA, nettoyage de tapis et moquettes à Kolwezi. Demandez votre devis sur WhatsApp.">
+<title>VELORA | Nettoyage de tapis et moquettes</title>
+
+<style>
+:root {
+  --blue: #1455c0;
+  --dark: #102b50;
+  --light: #eef5ff;
+  --text: #26364b;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 7%;
+  background: white;
+  box-shadow: 0 2px 15px #102b5010;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--blue);
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.lang {
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  background: white;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 75px 7%;
+  background: linear-gradient(120deg, #eef5ff, #ffffff);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--blue);
+  background: #dceaff;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 55px);
+  color: var(--dark);
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero p {
+  font-size: 17px;
+  max-width: 520px;
+  margin-bottom: 27px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  padding: 14px 23px;
+  border-radius: 9px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #0d429d;
+  transform: translateY(-2px);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px #1455c025;
+}
+
+.photo-note {
+  font-size: 11px;
+  color: #718096;
+  margin-top: 8px;
+  text-align: right;
+}
+
+section { padding: 75px 7%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.section-title p { color: #66758a; }
+
+.service-card {
+  max-width: 720px;
+  margin: auto;
+  padding: 35px;
+  background: var(--light);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.service-card .service-icon {
+  font-size: 55px;
+}
+
+.service-card h3 {
+  color: var(--dark);
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.service-card p { margin-bottom: 20px; }
+
+.gallery {
+  background: #f8fbff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.gallery-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px #102b5010;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card h3 {
+  color: var(--dark);
+  padding: 15px 17px 3px;
+  font-size: 17px;
+}
+
+.gallery-card p {
+  padding: 0 17px 18px;
+  color: #718096;
+  font-size: 13px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.step {
+  background: white;
+  border: 1px solid #e2eaf5;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.step strong {
+  display: block;
+  color: var(--blue);
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.booking {
+  background: var(--light);
+}
+
+.booking-form {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px #102b5010;
+}
+
+.field { margin-bottom: 17px; }
+
+.field label {
+  display: block;
+  color: var(--dark);
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5dfec;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.booking-form .btn { width: 100%; }
+
+.note {
+  font-size: 13px;
+  color: #718096;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p { margin: 10px 0; }
+
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+footer strong { color: #8eb9ff; }
+
+footer small {
+  display: block;
+  margin-top: 10px;
+  color: #c5d4e9;
+}
+
+@media (max-width: 750px) {
+  header { padding: 14px 5%; }
+  nav { gap: 10px; }
+  nav a { font-size: 12px; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 50px 6%;
+  }
+
+  .hero-photo { height: 280px; }
+
+  .gallery-grid { grid-template-columns: 1fr; }
+
+  .gallery-card img { height: 250px; }
+
+  .steps { grid-template-columns: 1fr; }
+
+  section { padding: 55px 6%; }
+}
+
+@media (max-width: 420px) {
+  nav a { display: none; }
+  .logo { font-size: 24px; }
+  .booking-form { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VELORA.</div>
+
+  <nav>
+    <a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a>
+    <a href="#service" data-fr="Service" data-en="Service">Service</a>
+    <a href="#galerie" data-fr="Galerie" data-en="Gallery">Galerie</a>
+    <a href="#reservation" data-fr="Réservation" data-en="Booking">Réservation</a>
+    <button class="lang" onclick="toggleLanguage()">EN</button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+  <div>
+    <span class="tag"
+      data-fr="VOTRE PARTENAIRE PROPRETÉ À KOLWEZI"
+      data-en="YOUR CLEANING PARTNER IN KOLWEZI">
+      VOTRE PARTENAIRE PROPRETÉ À KOLWEZI
+    </span>
+
+    <h1
+      data-fr="Redonnons vie à vos <span>tapis.</span>"
+      data-en="Bring your <span>carpets</span> back to life.">
+      Redonnons vie à vos <span>tapis.</span>
+    </h1>
+
+    <p
+      data-fr="VELORA prend soin de vos tapis et moquettes grâce à un nettoyage soigné, pour un intérieur plus propre et plus agréable."
+      data-en="VELORA takes care of your carpets and rugs with careful cleaning, for a cleaner and more comfortable home.">
+      VELORA prend soin de vos tapis et moquettes grâce à un nettoyage soigné, pour un intérieur plus propre et plus agréable.
+    </p>
+
+    <a href="#reservation" class="btn"
+      data-fr="Réserver maintenant"
+      data-en="Book now">Réserver maintenant</a>
+  </div>
+
+  <div>
+    <img
+      class="hero-photo"
+      src="https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg"
+      alt="Aspirateur sur un tapis"
+      loading="eager">
+
+    <p class="photo-note"
+      data-fr="Photo illustrative — Pexels"
+      data-en="Illustrative photo — Pexels">
+      Photo illustrative — Pexels
+    </p>
+  </div>
+</section>
+
+<section id="service">
+  <div class="section-title">
+    <h2 data-fr="Notre service" data-en="Our service">Notre service</h2>
+    <p
+      data-fr="Une spécialité : le soin de vos tapis et moquettes."
+      data-en="One specialty: caring for your carpets and rugs.">
+      Une spécialité : le soin de vos tapis et moquettes.
+    </p>
+  </div>
+
+  <div class="service-card">
+    <div class="service-icon">🧽</div>
+
+    <h3
+      data-fr="Nettoyage de tapis et moquettes"
+      data-en="Carpet and rug cleaning">
+      Nettoyage de tapis et moquettes
+    </h3>
+
+    <p
+      data-fr="Nous vous proposons un nettoyage soigné pour redonner propreté et fraîcheur à vos tapis et moquettes. Contactez-nous pour obtenir un devis adapté à votre besoin."
+      data-en="We offer careful cleaning to restore freshness and cleanliness to your carpets and rugs. Contact us for a quote tailored to your needs.">
+      Nous vous proposons un nettoyage soigné pour redonner propreté et fraîcheur à vos tapis et moquettes. Contactez-nous pour obtenir un devis adapté à votre besoin.
+    </p>
+
+    <a href="#reservation" class="btn"
+      data-fr="Demander un devis"
+      data-en="Request a quote">Demander un devis</a>
+  </div>
+</section>
+
+<section class="gallery" id="galerie">
+  <div class="section-title">
+    <h2 data-fr="Galerie photos" data-en="Photo gallery">
+      Galerie photos
+    </h2>
+
+    <p
+      data-fr="La propreté et le soin au cœur de notre démarche."
+      data-en="Cleanliness and care at the heart of our approach.">
+      La propreté et le soin au cœur de notre démarche.
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-card">
+      <img
+        src="https://images.pexels.com/photos/6197050/pexels-photo-6197050.jpeg"
+        alt="Femme noire utilisant un aspirateur"
+        loading="lazy">
+
+      <h3
+        data-fr="Le soin de votre intérieur"
+        data-en="Caring for your home">
+        Le soin de votre intérieur
+      </h3>
+
+      <p
+        data-fr="Un environnement propre et agréable."
+        data-en="A clean and pleasant environment.">
+        Un environnement propre et agréable.
+      </p>
+    </div>
+
+    <div class="gallery-card">
+      <img
+        src="https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg"
+        alt="Nettoyage d'un tapis avec un aspirateur"
+        loading="lazy">
+
+      <h3
+        data-fr="Le nettoyage des tapis"
+        data-en="Carpet cleaning">
+        Le nettoyage des tapis
+      </h3>
+
+      <p
+        data-fr="Une attention particulière aux surfaces textiles."
+        data-en="Special care for textile surfaces.">
+        Une attention particulière aux surfaces textiles.
+      </p>
+    </div>
+
+    <div class="gallery-card">
+      <img
+        src="https://images.pexels.com/photos/6195110/pexels-photo-6195110.jpeg"
+        alt="Professionnel noir avec un outil de nettoyage"
+        loading="lazy">
+
+      <h3
+        data-fr="Le professionnalisme"
+        data-en="Professionalism">
+        Le professionnalisme
+      </h3>
+
+      <p
+        data-fr="Le sérieux et le soin dans chaque intervention."
+        data-en="Care and attention in every service.">
+        Le sérieux et le soin dans chaque intervention.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2 data-fr="Comment ça marche ?"
+      data-en="How does it work?">
+      Comment ça marche ?
+    </h2>
+
+    <p data-fr="Réserver chez VELORA, c'est simple."
+      data-en="Booking with VELORA is simple.">
+      Réserver chez VELORA, c'est simple.
+    </p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <strong>01</strong>
+      <p data-fr="Remplissez le formulaire de réservation."
+        data-en="Fill in the booking form.">
+        Remplissez le formulaire de réservation.
+      </p>
+    </div>
+
+    <div class="step">
+      <strong>02</strong>
+      <p data-fr="Envoyez votre demande sur WhatsApp."
+        data-en="Send your request on WhatsApp.">
+        Envoyez votre demande sur WhatsApp.
+      </p>
+    </div>
+
+    <div class="step">
+      <strong>03</strong>
+      <p data-fr="Nous vous contactons pour confirmer les détails."
+        data-en="We contact you to confirm the details.">
+        Nous vous contactons pour confirmer les détails.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="reservation">
+  <div class="section-title">
+    <h2 data-fr="Réservez votre nettoyage"
+      data-en="Book your cleaning">
+      Réservez votre nettoyage
+    </h2>
+
+    <p data-fr="Complétez les informations ci-dessous."
+      data-en="Complete the information below.">
+      Complétez les informations ci-dessous.
+    </p>
+  </div>
+
+  <form class="booking-form" id="bookingForm">
+
+    <div class="field">
+      <label for="name" data-fr="Votre nom complet"
+        data-en="Your full name">Votre nom complet</label>
+
+      <input id="name" type="text" required
+        placeholder="Ex. Jean Mukendi">
+    </div>
+
+    <div class="field">
+      <label for="phone" data-fr="Votre numéro de téléphone"
+        data-en="Your phone number">Votre numéro de téléphone</label>
+
+      <input id="phone" type="tel" required
+        placeholder="+243...">
+    </div>
+
+    <div class="field">
+      <label for="type" data-fr="Type de tapis"
+        data-en="Carpet type">Type de tapis</label>
+
+      <select id="type" required>
+        <option value=""
+          data-fr="Choisissez une option"
+          data-en="Choose an option">
+          Choisissez une option
+        </option>
+
+        <option value="Tapis"
+          data-fr="Tapis" data-en="Rug">Tapis</option>
+
+        <option value="Moquette"
+          data-fr="Moquette" data-en="Carpet">Moquette</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="size" data-fr="Dimensions approximatives"
+        data-en="Approximate dimensions">
+        Dimensions approximatives
+      </label>
+
+      <input id="size" type="text" required
+        placeholder="Ex. 2 m × 3 m">
+    </div>
+
+    <div class="field">
+      <label for="area" data-fr="Votre quartier à Kolwezi"
+        data-en="Your neighborhood in Kolwezi">
+        Votre quartier à Kolwezi
+      </label>
+
+      <input id="area" type="text" required
+        placeholder="Ex. Dilala">
+    </div>
+
+    <div class="field">
+      <label for="date" data-fr="Date souhaitée"
+        data-en="Preferred date">Date souhaitée</label>
+
+      <input id="date" type="date" required>
+    </div>
+
+    <div class="field">
+      <label for="details"
+        data-fr="Informations supplémentaires (facultatif)"
+        data-en="Additional information (optional)">
+        Informations supplémentaires (facultatif)
+      </label>
+
+      <textarea id="details"
+        placeholder="Décrivez votre demande..."></textarea>
+    </div>
+
+    <button type="submit" class="btn"
+      data-fr="Envoyer ma réservation sur WhatsApp"
+      data-en="Send my booking on WhatsApp">
+      Envoyer ma réservation sur WhatsApp
+    </button>
+
+    <p class="note"
+      data-fr="WhatsApp s'ouvrira avec votre demande. Vous devrez appuyer sur Envoyer pour nous la transmettre."
+      data-en="WhatsApp will open with your request. You must tap Send to submit it.">
+      WhatsApp s'ouvrira avec votre demande. Vous devrez appuyer sur Envoyer pour nous la transmettre.
+    </p>
+
+  </form>
+</section>
+
+<section class="contact">
+  <div class="section-title">
+    <h2 data-fr="Contactez-nous" data-en="Contact us">
+      Contactez-nous
+    </h2>
+
+    <p data-fr="Nous sommes à votre écoute."
+      data-en="We are here to help.">
+      Nous sommes à votre écoute.
+    </p>
+  </div>
+
+  <p><strong>VELORA</strong></p>
+  <p>📍 Kolwezi, République démocratique du Congo</p>
+  <p>📱 +243 901 774 382</p>
+
+  <a class="btn"
+    href="https://wa.me/243901774382"
+    target="_blank" rel="noopener">
+    WhatsApp
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>VELORA</strong></p>
+
+  <p data-fr="Un intérieur plus propre, une vie plus saine !"
+    data-en="A cleaner home, a healthier life!">
+    Un intérieur plus propre, une vie plus saine !
+  </p>
+
+  <p>© <span id="year"></span> VELORA. Tous droits réservés.</p>
+
+  <small
+    data-fr="Photos illustratives : Pexels. Elles ne représentent pas nécessairement les réalisations de VELORA."
+    data-en="Illustrative photos: Pexels. They do not necessarily represent VELORA's work.">
+    Photos illustratives : Pexels. Elles ne représentent pas nécessairement les réalisations de VELORA.
+  </small>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "243901774382";
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Empêcher de choisir une date passée
+const dateInput = document.getElementById("date");
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+// Formulaire WhatsApp
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const type = document.getElementById("type").value;
+  const size = document.getElementById("size").value.trim();
+  const area = document.getElementById("area").value.trim();
+  const date = document.getElementById("date").value;
+  const details = document.getElementById("details").value.trim();
+
+  const message =
+`Bonjour VELORA ! 💙
+
+Je souhaite réserver un nettoyage.
+
+Nom : ${name}
+Téléphone : ${phone}
+Type : ${type}
+Dimensions : ${size}
+Quartier : ${area}
+Date souhaitée : ${date}
+Informations supplémentaires : ${details || "Aucune"}
+
+Merci de me communiquer les modalités et le tarif.`;
+
+  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+});
+
+// Langue française / anglaise
+let currentLanguage = "fr";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "fr" ? "en" : "fr";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelector(".lang").textContent =
+    currentLanguage === "fr" ? "EN" : "FR";
+
+  document.querySelectorAll("[data-fr]").forEach(element => {
+    const translation =
+      element.getAttribute("data-" + currentLanguage);
+
+    if (translation) {
+      if (element.tagName === "OPTION") {
+        element.textContent = translation;
+      } else {
+        element.innerHTML = translation;
+      }
+    }
+  });
+}
+</script>
+
+</body>
+</html>
