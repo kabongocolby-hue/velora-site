@@ -1,766 +1,716 @@
- 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1455c0">
-<title>VELORA | Boutique & réservation</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<title>VELORA | Nettoyage professionnel</title>
 
 <style>
-:root{
+:root {
   --blue:#1455c0;
   --dark:#102b50;
   --light:#eef5ff;
   --white:#fff;
-  --text:#243247;
-  --muted:#6b7890;
-  --border:#dce6f3;
+  --text:#26364b;
+  --muted:#718096;
+  --border:#e2eaf5;
   --green:#16834a;
+  --red:#c83c3c;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--text);
-  background:#f7f9fc;
-}
-button,input,select,textarea{font:inherit}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f8fd;color:var(--text)}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:white;
-  box-shadow:0 2px 12px #102b5012;
+  background:white;padding:14px 5%;display:flex;
+  justify-content:space-between;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:20;
+  box-shadow:0 2px 12px #102b5010
 }
-.nav{
-  max-width:1150px;
-  margin:auto;
-  padding:14px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+.logo{font-size:26px;font-weight:900;letter-spacing:3px;color:var(--blue)}
+.logo small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav button{
+  border:0;background:transparent;padding:9px;
+  border-radius:8px;color:var(--dark);font-size:12px;font-weight:bold
 }
-.logo{
-  color:var(--blue);
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-.logo small{
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-  font-weight:600;
-}
-nav{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-nav a{
-  color:var(--dark);
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-}
-nav a:hover{color:var(--blue)}
-.cart-link{
-  background:var(--blue);
-  color:white;
-  padding:10px 14px;
-  border-radius:25px;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-}
+nav button.active,nav button:hover{background:var(--light);color:var(--blue)}
+.screen{display:none;min-height:75vh;padding:32px 5% 55px}
+.screen.active{display:block}
 .hero{
-  background:linear-gradient(120deg,#102b50ed,#1455c0d9),
-  url("https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg");
-  background-size:cover;
-  background-position:center;
-  color:white;
-  padding:75px 20px;
+  background:linear-gradient(120deg,#102b50,#1455c0);
+  color:white;border-radius:22px;padding:45px 28px;
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:25px;align-items:center;overflow:hidden
 }
-.hero-inner{max-width:1100px;margin:auto}
-.hero h1{
-  max-width:650px;
-  font-size:clamp(34px,6vw,58px);
-  line-height:1.08;
-  margin:0 0 18px;
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:15px 0}
+.hero p{color:#e3edff;line-height:1.7}
+.hero img{width:100%;height:260px;object-fit:cover;border-radius:16px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c5dcff}
+.section-title{text-align:center;margin:32px 0 25px}
+.section-title h2{font-size:28px;color:var(--dark);margin-bottom:9px}
+.section-title p{color:var(--muted);line-height:1.6}
+.primary,.secondary,.whatsapp{
+  border:0;border-radius:10px;padding:13px 18px;
+  font-weight:bold;display:inline-block;text-decoration:none
 }
-.hero p{
-  max-width:570px;
-  line-height:1.7;
-  font-size:17px;
-  color:#eaf2ff;
+.primary{background:white;color:var(--blue);margin-top:20px}
+.secondary{background:var(--blue);color:white}
+.whatsapp{background:var(--green);color:white;width:100%;margin-top:15px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.feature,.panel,.offer,.service{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;box-shadow:0 5px 20px #102b5009
 }
-.primary,.secondary,.outline{
-  display:inline-block;
-  border:0;
-  border-radius:9px;
-  padding:13px 19px;
-  font-weight:bold;
-  text-decoration:none;
+.feature{text-align:center;padding:22px}
+.feature strong{display:block;margin:9px;color:var(--dark)}
+.feature p{font-size:13px;color:var(--muted);line-height:1.6}
+.services,.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1050px;margin:auto}
+.service{overflow:hidden}
+.service img{width:100%;height:210px;object-fit:cover;display:block}
+.service-content{padding:18px}
+.service h3{font-size:19px;color:var(--dark);margin-bottom:9px}
+.service p{font-size:14px;line-height:1.6;color:var(--muted);min-height:45px}
+.status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin:12px 0}
+.available{background:#e4f7ed;color:#137442}
+.coming{background:#fff3d7;color:#94620a}
+.service button{width:100%}
+.service button:disabled{background:#dce3ec;color:#738096;cursor:not-allowed}
+.offer{padding:25px}
+.offer h3{font-size:23px;color:var(--blue);margin-bottom:12px}
+.offer p,.offer li{font-size:14px;color:var(--muted);line-height:1.7}
+.offer ul{padding-left:20px;margin:15px 0}
+.plan{background:var(--light);padding:12px;border-radius:9px;margin-top:9px}
+.plan small{display:block;color:var(--muted);margin-top:5px}
+.panel{max-width:760px;margin:auto;padding:24px}
+.panel h2{color:var(--dark);margin-bottom:15px}
+label{display:block;margin:14px 0 7px;font-size:13px;font-weight:bold;color:var(--dark)}
+input,textarea,select{
+  width:100%;padding:13px;border:1px solid var(--border);
+  border-radius:9px;background:white;outline:none
 }
-.primary{background:var(--blue);color:white}
-.hero .primary{background:white;color:var(--blue);margin-top:12px}
-.secondary{background:#e9f1ff;color:var(--blue)}
-.outline{background:white;border:1px solid var(--border);color:var(--dark)}
-section{padding:55px 18px}
-.container{max-width:1100px;margin:auto}
-.section-title{text-align:center;margin-bottom:30px}
-.section-title h2{font-size:30px;color:var(--dark);margin:0 0 9px}
-.section-title p{color:var(--muted);margin:0;line-height:1.6}
-.intro-grid,.service-grid,.plans-grid,.steps-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{min-height:85px;resize:vertical}
+.note{padding:14px;background:var(--light);border-radius:10px;margin-top:15px;font-size:13px;line-height:1.6;color:var(--dark)}
+.cart-row,.order-row{
+  padding:14px 0;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;gap:12px
 }
-.info-card,.service-card,.plan-card,.panel,.step{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
-  box-shadow:0 5px 18px #102b5009;
-}
-.info-card h3,.step h3{color:var(--dark);margin-top:0}
-.info-card p,.step p{color:var(--muted);line-height:1.6;font-size:14px}
-.icon{
-  width:43px;height:43px;border-radius:12px;
-  display:grid;place-items:center;
-  background:var(--light);font-size:22px;margin-bottom:12px;
-}
-.service-card{padding:0;overflow:hidden}
-.service-card img{
-  width:100%;height:175px;object-fit:cover;display:block;
-}
-.service-content{padding:17px}
-.service-content h3{margin:0 0 8px;color:var(--dark)}
-.service-content p{font-size:13px;line-height:1.5;color:var(--muted);min-height:40px}
-.price{font-weight:bold;color:var(--blue);font-size:14px}
-.status{
-  display:inline-block;
-  padding:6px 9px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:bold;
-  margin:8px 0 12px;
-}
-.available{background:#e4f6eb;color:var(--green)}
-.unavailable{background:#fff1df;color:#9b5a00}
-.service-content button{width:100%}
-button:disabled{opacity:.45;cursor:not-allowed}
-.plans-section{background:#eef5ff}
-.plan-card{text-align:center}
-.plan-card h3{color:var(--blue);font-size:22px}
-.credits{font-size:30px;font-weight:900;color:var(--dark);margin:12px}
-.plan-card p{font-size:13px;color:var(--muted);line-height:1.6}
-.plan-card .primary{width:100%;margin-top:12px}
-.tag{
-  background:#e9f1ff;color:var(--blue);
-  padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;
-}
-#boutique{background:#f7f9fc}
-#panier{background:white}
-.cart-empty{text-align:center;color:var(--muted);padding:20px}
-.cart-item{
-  display:flex;justify-content:space-between;gap:12px;
-  border-bottom:1px solid var(--border);padding:13px 0;
-}
-.cart-item strong{color:var(--dark)}
-.cart-item small{display:block;color:var(--muted);margin-top:5px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{
-  border:1px solid var(--border);background:white;
-  border-radius:7px;width:28px;height:28px;color:var(--blue);
-}
-.form-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:14px;
-}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-label{font-size:13px;font-weight:bold;color:var(--dark)}
-input,select,textarea{
-  width:100%;padding:12px;border:1px solid var(--border);
-  border-radius:8px;background:white;color:var(--text);
-}
-textarea{min-height:90px;resize:vertical}
-.help{font-size:12px;color:var(--muted);line-height:1.5}
-.total-line{
-  display:flex;justify-content:space-between;
-  border-top:1px solid var(--border);
-  padding-top:15px;margin-top:15px;font-weight:bold;
-}
-.notice{
-  padding:13px;border-radius:9px;background:#eef5ff;
-  color:var(--dark);font-size:13px;line-height:1.6;margin:15px 0;
-}
-.result{
-  display:none;background:#e7f7ed;border:1px solid #b9e5c8;
-  border-radius:12px;padding:16px;margin-top:18px;
-}
-.result strong{color:#116b39}
-.track-result{
-  display:none;padding:14px;background:#eef5ff;
-  border-radius:9px;margin-top:14px;line-height:1.7;
-}
-footer{
-  background:var(--dark);color:white;padding:35px 18px;text-align:center;
-}
-footer p{color:#d6e3f6;font-size:13px;line-height:1.7}
+.remove{border:0;background:#ffe9e9;color:var(--red);padding:8px;border-radius:7px}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.result{display:none;margin-top:18px;padding:18px;border-radius:12px;background:#e8f6ee;line-height:1.8;overflow-wrap:anywhere}
+.result.error{background:#fff0f0;color:#9c2828}
+.result strong{color:var(--dark)}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.admin-actions select{max-width:190px}
+.small-btn{padding:9px;border:0;border-radius:8px;background:var(--blue);color:white}
+footer{background:var(--dark);color:white;text-align:center;padding:30px 5%;line-height:1.9}
+footer p{font-size:13px;color:#cbd8eb}
 footer a{color:white}
-.whatsapp{
-  position:fixed;right:17px;bottom:17px;z-index:30;
-  background:#1cbd62;color:white;text-decoration:none;
-  border-radius:50px;padding:14px 18px;font-weight:bold;
-  box-shadow:0 5px 18px #0003;
+
+/* Animation du logo */
+#intro{
+  position:fixed;inset:0;background:#102b50;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;transition:opacity .7s ease,visibility .7s ease
 }
-.loading{text-align:center;color:var(--muted);padding:25px}
-@media(max-width:760px){
-  .nav{align-items:flex-start;flex-direction:column}
-  nav{gap:12px}
-  .intro-grid,.service-grid,.plans-grid,.steps-grid{grid-template-columns:1fr}
-  .hero{padding:58px 20px}
-  section{padding:42px 15px}
+#intro.hide{opacity:0;visibility:hidden}
+#intro svg{width:min(78vw,420px);overflow:visible}
+#intro .draw{
+  fill:none;stroke:white;stroke-width:2.5;
+  stroke-dasharray:1000;stroke-dashoffset:1000;
+  animation:drawLogo 2.3s ease forwards
 }
-@media(max-width:480px){
-  .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  nav a{font-size:12px}
+#intro .intro-sub{
+  color:#d8e7ff;letter-spacing:4px;font-size:10px;
+  margin-top:18px;opacity:0;animation:fadeIn .8s 1.8s forwards
+}
+@keyframes drawLogo{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+
+@media(max-width:700px){
+  header{align-items:flex-start;flex-direction:column}
+  nav{width:100%;justify-content:flex-start}
+  nav button{padding:8px;font-size:11px}
+  .hero{grid-template-columns:1fr;padding:32px 22px}
+  .hero img{height:210px}
+  .features,.services,.offers{grid-template-columns:1fr}
+  .screen{padding:25px 4% 40px}
 }
 </style>
 </head>
 
 <body>
 
+<div id="intro">
+  <svg viewBox="0 0 520 130" role="img" aria-label="VELORA">
+    <text x="260" y="83" text-anchor="middle"
+      font-family="Arial,sans-serif" font-size="75"
+      font-weight="900" letter-spacing="8"
+      class="draw">VELORA</text>
+  </svg>
+  <div class="intro-sub">NETTOYAGE PROFESSIONNEL</div>
+</div>
+
 <header>
-  <div class="nav">
-    <div class="logo">VELORA<small>PROPRETÉ • CONFORT • BIEN-ÊTRE</small></div>
-    <nav>
-      <a href="#accueil">Accueil</a>
-      <a href="#boutique">Boutique</a>
-      <a href="#boxplus">BOX PLUS</a>
-      <a href="#suivi">Suivi</a>
-      <a class="cart-link" href="#panier">Panier (<span id="cartCount">0</span>)</a>
-    </nav>
-  </div>
+  <div class="logo">VELORA<small>NETTOYAGE PROFESSIONNEL</small></div>
+  <nav>
+    <button class="active" data-screen="home" onclick="showScreen('home')">Accueil</button>
+    <button data-screen="shop" onclick="showScreen('shop')">Boutique</button>
+    <button data-screen="offers" onclick="showScreen('offers')">Nos BOX</button>
+    <button data-screen="cart" onclick="showScreen('cart')">Panier <span id="cartCount">0</span></button>
+    <button data-screen="tracking" onclick="showScreen('tracking')">Suivi</button>
+    <button data-screen="admin" onclick="showScreen('admin')">Admin</button>
+  </nav>
 </header>
 
 <main>
-<section class="hero" id="accueil">
-  <div class="hero-inner">
-    <span class="tag">VOTRE SERVICE DE NETTOYAGE À KOLWEZI</span>
-    <h1>Un intérieur plus propre, une vie plus saine !</h1>
-    <p>
-      VELORA prend soin de vos tapis, moquettes et de vos espaces.
-      Découvrez nos services et faites votre demande directement en ligne.
-    </p>
-    <a class="primary" href="#boutique">Découvrir nos services</a>
+
+<section class="screen active" id="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Bienvenue chez VELORA</div>
+      <h1>Un intérieur plus propre, une vie plus saine !</h1>
+      <p>Nous prenons soin de vos tapis et moquettes avec un service professionnel destiné aux particuliers et aux entreprises à Kolwezi.</p>
+      <button class="primary" onclick="showScreen('shop')">Découvrir nos services</button>
+    </div>
+    <img src="https://images.pexels.com/photos/6197050/pexels-photo-6197050.jpeg" alt="Nettoyage de tapis">
+  </div>
+
+  <div class="section-title"><h2>Pourquoi choisir VELORA ?</h2><p>Un service simple, pratique et attentif à vos besoins.</p></div>
+  <div class="features">
+    <div class="feature"><div style="font-size:30px">🧼</div><strong>Nettoyage soigné</strong><p>Nous prenons soin de vos tapis et moquettes.</p></div>
+    <div class="feature"><div style="font-size:30px">🏠</div><strong>Collecte à domicile</strong><p>Nous récupérons vos tapis et vous les rapportons après nettoyage.</p></div>
+    <div class="feature"><div style="font-size:30px">📍</div><strong>À Kolwezi</strong><p>Nos services sont destinés aux clients de Kolwezi.</p></div>
   </div>
 </section>
 
-<section>
-  <div class="container">
-    <div class="section-title">
-      <h2>Bienvenue chez VELORA</h2>
-      <p>Une expérience simple pour demander un nettoyage à Kolwezi.</p>
-    </div>
-    <div class="intro-grid">
-      <div class="info-card">
-        <div class="icon">🧼</div>
-        <h3>Un nettoyage soigné</h3>
-        <p>Nous accordons une attention particulière à la propreté de vos tapis et moquettes.</p>
+<section class="screen" id="shop">
+  <div class="section-title"><h2>Notre boutique</h2><p>Découvrez les services proposés par VELORA.</p></div>
+
+  <div class="services">
+    <article class="service">
+      <img src="https://images.pexels.com/photos/6197050/pexels-photo-6197050.jpeg" alt="Tapis et moquettes">
+      <div class="service-content">
+        <h3>Nettoyage de tapis et moquettes</h3>
+        <p>Nettoyage soigné, collecte à domicile et retour après nettoyage.</p>
+        <span class="status available">Disponible</span>
+        <button class="secondary" onclick="addToCart('8ebde44c-3f76-46a1-9e0c-ed6b9c9d10c6')">Ajouter au panier</button>
       </div>
-      <div class="info-card">
-        <div class="icon">🏠</div>
-        <h3>Un service pratique</h3>
-        <p>Nous récupérons vos tapis à domicile et nous vous les rapportons après nettoyage.</p>
+    </article>
+
+    <article class="service">
+      <img src="https://images.pexels.com/photos/6568942/pexels-photo-6568942.jpeg" alt="Fauteuils">
+      <div class="service-content">
+        <h3>Nettoyage de fauteuils</h3>
+        <p>Nettoyage de vos fauteuils directement à votre domicile.</p>
+        <span class="status coming">Bientôt disponible</span>
+        <button class="secondary" disabled>Bientôt disponible</button>
       </div>
-      <div class="info-card">
-        <div class="icon">📍</div>
-        <h3>À Kolwezi</h3>
-        <p>VELORA couvre les différents quartiers de la ville de Kolwezi.</p>
+    </article>
+
+    <article class="service">
+      <img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg" alt="Intérieur de voiture">
+      <div class="service-content">
+        <h3>Nettoyage intérieur de voitures</h3>
+        <p>Nettoyage intérieur de votre véhicule directement chez vous.</p>
+        <span class="status coming">Bientôt disponible</span>
+        <button class="secondary" disabled>Bientôt disponible</button>
       </div>
-    </div>
+    </article>
+
+    <article class="service">
+      <img src="https://images.pexels.com/photos/6195125/pexels-photo-6195125.jpeg" alt="Tapis rouge événementiel">
+      <div class="service-content">
+        <h3>Nettoyage de tapis rouges événementiels</h3>
+        <p>Nettoyage des tapis rouges appartenant aux organisateurs et clients, sur devis.</p>
+        <span class="status coming">Bientôt disponible</span>
+        <button class="secondary" disabled>Bientôt disponible</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="note">Pour le moment, seul le nettoyage de tapis et moquettes est disponible.</div>
+</section>
+
+<section class="screen" id="offers">
+  <div class="section-title"><h2>Nos BOX</h2><p>Choisissez la formule adaptée à vos besoins.</p></div>
+  <div class="offers">
+    <article class="offer">
+      <h3>BOX SIMPLE</h3>
+      <p>Une formule sans abonnement, pour commander selon vos besoins.</p>
+      <ul><li>Pas d'abonnement</li><li>Paiement par prestation</li><li>Demande de prix sur WhatsApp</li></ul>
+      <button class="secondary" onclick="contactBox('BOX SIMPLE')">Choisir BOX SIMPLE</button>
+    </article>
+    <article class="offer">
+      <h3>BOX PLUS</h3>
+      <p>Une formule mensuelle renouvelable, sans engagement de longue durée.</p>
+      <div class="plan"><strong>SILVER</strong><small>Conditions et tarif sur demande.</small></div>
+      <div class="plan"><strong>GOLD</strong><small>Conditions et tarif sur demande.</small></div>
+      <div class="plan"><strong>PREMIUM</strong><small>Conditions et tarif sur demande.</small></div>
+      <button class="secondary" style="margin-top:15px" onclick="contactBox('BOX PLUS')">Découvrir BOX PLUS</button>
+    </article>
   </div>
 </section>
 
-<section id="boutique">
-  <div class="container">
-    <div class="section-title">
-      <h2>Notre boutique</h2>
-      <p>Choisissez les services qui vous intéressent et ajoutez-les à votre panier.</p>
-    </div>
-    <div id="services" class="service-grid">
-      <div class="loading">Chargement des services...</div>
-    </div>
-    <p class="help" style="text-align:center;margin-top:18px">
-      Les services indiqués comme bientôt disponibles ne peuvent pas encore être commandés.
-    </p>
+<section class="screen" id="cart">
+  <div class="section-title"><h2>Mon panier</h2><p>Retrouvez les services sélectionnés.</p></div>
+  <div class="panel">
+    <div id="cartItems"><p class="empty">Votre panier est vide.</p></div>
+    <button class="secondary" style="width:100%;margin-top:18px" onclick="goCheckout()">Continuer ma commande</button>
+    <button class="small-btn" style="width:100%;margin-top:10px;background:#718096" onclick="showScreen('shop')">Continuer mes achats</button>
   </div>
 </section>
 
-<section class="plans-section" id="boxplus">
-  <div class="container">
-    <div class="section-title">
-      <h2>Nos formules BOX PLUS</h2>
-      <p>Une formule mensuelle renouvelable chaque mois, sans engagement à long terme.</p>
-    </div>
-    <div class="plans-grid">
-      <div class="plan-card">
-        <span class="tag">SILVER</span>
-        <h3>BOX SILVER</h3>
-        <div class="credits">3 crédits</div>
-        <p>Une formule pour découvrir les avantages de BOX PLUS.</p>
-        <p>Tarif mensuel communiqué par notre équipe.</p>
-        <button class="primary" onclick="askPlan('BOX SILVER - 3 crédits par mois')">Demander les informations</button>
-      </div>
-      <div class="plan-card">
-        <span class="tag">GOLD</span>
-        <h3>BOX GOLD</h3>
-        <div class="credits">6 crédits</div>
-        <p>Une formule avec davantage de crédits pour vos besoins réguliers.</p>
-        <p>Tarif mensuel communiqué par notre équipe.</p>
-        <button class="primary" onclick="askPlan('BOX GOLD - 6 crédits par mois')">Demander les informations</button>
-      </div>
-      <div class="plan-card">
-        <span class="tag">PREMIUM</span>
-        <h3>BOX PREMIUM</h3>
-        <div class="credits">10 crédits</div>
-        <p>Une formule conçue pour des besoins de nettoyage plus fréquents.</p>
-        <p>Tarif mensuel communiqué par notre équipe.</p>
-        <button class="primary" onclick="askPlan('BOX PREMIUM - 10 crédits par mois')">Demander les informations</button>
-      </div>
-    </div>
-    <div class="notice">
-      Les tarifs et les modalités d'utilisation des crédits sont communiqués avant toute souscription.
-      Les tapis rouges événementiels font l'objet d'un devis personnalisé.
-    </div>
+<section class="screen" id="checkout">
+  <div class="section-title"><h2>Finaliser ma commande</h2><p>Votre commande sera enregistrée avant l'ouverture de WhatsApp.</p></div>
+  <div class="panel">
+    <form id="orderForm">
+      <label>Nom complet</label><input id="customerName" required minlength="2" maxlength="100">
+      <label>Téléphone</label><input id="phone" required minlength="8" maxlength="25" type="tel">
+      <label>Quartier</label><input id="neighborhood" required minlength="2" maxlength="100">
+      <label>Adresse de collecte</label><input id="address" placeholder="Adresse ou point de repère">
+      <label>Date souhaitée</label><input id="requestedDate" type="date">
+      <label>Heure souhaitée</label><input id="requestedTime" type="time">
+      <label>Informations complémentaires</label><textarea id="notes" placeholder="Dimensions approximatives, état du tapis, etc."></textarea>
+      <div class="note">Après validation, votre commande sera enregistrée dans le système. Une référence et un code privé seront générés. Conservez-les pour suivre votre commande.</div>
+      <button class="whatsapp" id="submitOrder" type="submit">Enregistrer ma commande</button>
+    </form>
+    <div id="orderResult" class="result"></div>
   </div>
 </section>
 
-<section id="panier">
-  <div class="container">
-    <div class="section-title">
-      <h2>Votre panier</h2>
-      <p>Vérifiez les services sélectionnés avant d'envoyer votre demande.</p>
-    </div>
-    <div class="panel">
-      <div id="cartItems" class="cart-empty">Votre panier est vide.</div>
-      <div class="total-line">
-        <span>Total</span>
-        <span>Sur devis</span>
-      </div>
-      <p class="help">Le prix définitif sera communiqué après vérification de votre demande.</p>
-      <div style="margin-top:15px">
-        <a class="secondary" href="#boutique">Continuer mes achats</a>
-      </div>
-    </div>
+<section class="screen" id="tracking">
+  <div class="section-title"><h2>Suivi de commande</h2><p>Consultez l'état de votre commande à tout moment.</p></div>
+  <div class="panel">
+    <label>Référence de commande</label><input id="trackReference" placeholder="Exemple : VEL-2026-XXXXXXXX">
+    <label>Code privé de suivi</label><input id="trackCode" placeholder="Votre code privé">
+    <button class="secondary" style="width:100%;margin-top:15px" onclick="trackOrder()">Consulter ma commande</button>
+    <div id="trackingResult" class="result"></div>
+    <div class="note">Vous avez reçu une référence et un code privé lors de votre commande. Ils sont nécessaires pour consulter son statut.</div>
   </div>
 </section>
 
-<section id="commande">
-  <div class="container">
-    <div class="section-title">
-      <h2>Finaliser ma demande</h2>
-      <p>Indiquez vos coordonnées pour que notre équipe puisse vous contacter.</p>
+<section class="screen" id="admin">
+  <div class="section-title"><h2>Espace administrateur</h2><p>Gestion privée des commandes VELORA.</p></div>
+  <div class="panel">
+    <div id="adminLogin">
+      <h2>Connexion administrateur</h2>
+      <label>Email</label><input type="email" id="adminEmail" autocomplete="username">
+      <label>Mot de passe</label><input type="password" id="adminPassword" autocomplete="current-password">
+      <button class="secondary" style="width:100%;margin-top:15px" onclick="adminLogin()">Se connecter</button>
+      <div id="adminMessage" class="result"></div>
     </div>
-    <div class="panel">
-      <form id="orderForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="customerName">Nom complet *</label>
-            <input id="customerName" required maxlength="100" placeholder="Votre nom">
-          </div>
-          <div class="field">
-            <label for="phone">Téléphone / WhatsApp *</label>
-            <input id="phone" required maxlength="25" placeholder="+243...">
-          </div>
-          <div class="field">
-            <label for="neighborhood">Quartier à Kolwezi *</label>
-            <input id="neighborhood" required maxlength="100" placeholder="Votre quartier">
-          </div>
-          <div class="field">
-            <label for="address">Adresse ou repère</label>
-            <input id="address" maxlength="200" placeholder="Avenue, numéro, repère...">
-          </div>
-          <div class="field">
-            <label for="date">Date souhaitée</label>
-            <input id="date" type="date">
-          </div>
-          <div class="field">
-            <label for="time">Heure souhaitée</label>
-            <select id="time">
-              <option value="">À convenir</option>
-              <option>Matin</option>
-              <option>Après-midi</option>
-              <option>Soir</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="notes">Informations complémentaires</label>
-            <textarea id="notes" maxlength="1000" placeholder="Dimensions du tapis, état, détails utiles..."></textarea>
-          </div>
-        </div>
-        <div class="notice">
-          Votre demande sera enregistrée. Notre équipe vous contactera pour confirmer
-          la disponibilité, le prix et les modalités avant toute intervention.
-        </div>
-        <button class="primary" id="submitOrder" type="submit" style="width:100%">
-          Envoyer ma demande
-        </button>
-        <p id="orderMessage" class="help" role="status"></p>
-      </form>
-      <div id="orderResult" class="result">
-        <strong>Votre demande a été enregistrée !</strong>
-        <p>Référence : <b id="orderReference"></b></p>
-        <p>Code privé de suivi : <b id="trackingCode"></b></p>
-        <p class="help">Conservez ces deux informations. Elles vous permettront de consulter le statut de votre demande.</p>
-      </div>
+    <div id="adminDashboard" style="display:none">
+      <h2>Commandes reçues</h2>
+      <button class="small-btn" onclick="loadAdminOrders()">Actualiser</button>
+      <button class="small-btn" style="background:#718096" onclick="adminLogout()">Déconnexion</button>
+      <div id="adminOrders" style="margin-top:15px"></div>
     </div>
   </div>
 </section>
 
-<section id="suivi" class="plans-section">
-  <div class="container">
-    <div class="section-title">
-      <h2>Suivre ma demande</h2>
-      <p>Entrez votre référence et votre code privé pour consulter le statut.</p>
-    </div>
-    <div class="panel">
-      <form id="trackingForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="trackReference">Référence de commande</label>
-            <input id="trackReference" required placeholder="VEL-2026-XXXXXXXX">
-          </div>
-          <div class="field">
-            <label for="trackCode">Code privé de suivi</label>
-            <input id="trackCode" required maxlength="64" placeholder="Votre code de suivi">
-          </div>
-          <div class="field full">
-            <button class="primary" type="submit">Consulter le suivi</button>
-          </div>
-        </div>
-      </form>
-      <div id="trackResult" class="track-result" role="status"></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-title">
-      <h2>Comment ça marche ?</h2>
-      <p>Trois étapes simples pour faire votre demande.</p>
-    </div>
-    <div class="steps-grid">
-      <div class="step">
-        <div class="icon">🛍️</div>
-        <h3>1. Choisissez</h3>
-        <p>Sélectionnez un service disponible et ajoutez-le à votre panier.</p>
-      </div>
-      <div class="step">
-        <div class="icon">📝</div>
-        <h3>2. Envoyez</h3>
-        <p>Remplissez vos coordonnées et transmettez votre demande.</p>
-      </div>
-      <div class="step">
-        <div class="icon">🤝</div>
-        <h3>3. Confirmez</h3>
-        <p>Notre équipe vous contacte pour convenir des détails et du tarif.</p>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
-  <div class="logo" style="color:white">VELORA</div>
+  <div style="font-size:25px;font-weight:900;letter-spacing:3px">VELORA</div>
   <p>Un intérieur plus propre, une vie plus saine !</p>
-  <p>Services de nettoyage à Kolwezi, République démocratique du Congo.</p>
-  <p>Contact WhatsApp : +243 901 774 382</p>
-  <p>© 2026 VELORA. Tous droits réservés.</p>
+  <p>Nettoyage professionnel à Kolwezi</p>
+  <p>WhatsApp : +243 901 774 382</p>
+  <p>© 2026 VELORA — Tous droits réservés.</p>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/243901774382" target="_blank" rel="noopener">WhatsApp</a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
 <script>
 const WHATSAPP_NUMBER = "243901774382";
-const config = window.VELORA_CONFIG;
 
-let db = null;
-let services = [];
-let cart = {};
+let supabaseClient = null;
+let cart = [];
+let adminUser = null;
 
-const serviceImages = {
-  "Nettoyage de tapis et moquettes":
-    "https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg",
-  "Nettoyage de fauteuils":
-    "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg",
-  "Nettoyage intérieur de voitures":
-    "https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg",
-  "Nettoyage de tapis rouges événementiels":
-    "https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg"
-};
-
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[char]);
+if (window.VELORA_CONFIG &&
+    window.VELORA_CONFIG.supabaseUrl &&
+    window.VELORA_CONFIG.supabaseKey &&
+    window.supabase) {
+  supabaseClient = window.supabase.createClient(
+    window.VELORA_CONFIG.supabaseUrl,
+    window.VELORA_CONFIG.supabaseKey
+  );
 }
 
-function showMessage(elementId, message){
-  document.getElementById(elementId).textContent = message;
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b =>
+    b.classList.toggle("active", b.dataset.screen === id)
+  );
+  window.scrollTo({top:0,behavior:"smooth"});
+  if (id === "admin") checkAdminSession();
 }
 
-function askPlan(plan){
-  const message = `Bonjour VELORA, je souhaite recevoir les informations concernant ${plan}.`;
-  location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+function addToCart(serviceId) {
+  const existing = cart.find(x => x.service_id === serviceId);
+  if (existing) existing.quantity++;
+  else cart.push({service_id:serviceId,quantity:1});
+  renderCart();
+  alert("Service ajouté au panier !");
 }
 
-function updateCart(){
-  const count = Object.values(cart).reduce((sum,item)=>sum+item.quantity,0);
+function removeFromCart(id) {
+  cart = cart.filter(x => x.service_id !== id);
+  renderCart();
+}
+
+function renderCart() {
+  const area = document.getElementById("cartItems");
+  const count = cart.reduce((s,x) => s + x.quantity,0);
   document.getElementById("cartCount").textContent = count;
 
-  const container = document.getElementById("cartItems");
-  const entries = Object.values(cart);
-
-  if(!entries.length){
-    container.className = "cart-empty";
-    container.textContent = "Votre panier est vide.";
+  if (!cart.length) {
+    area.innerHTML = '<p class="empty">Votre panier est vide.</p>';
     return;
   }
 
-  container.className = "";
-  container.innerHTML = entries.map(item => `
-    <div class="cart-item">
+  area.innerHTML = cart.map(item => `
+    <div class="cart-row">
       <div>
-        <strong>${escapeHTML(item.name)}</strong>
-        <small>Tarif sur devis</small>
+        <strong>Nettoyage de tapis et moquettes</strong>
+        <p style="font-size:13px;color:#718096;margin-top:5px">Quantité : ${item.quantity}</p>
       </div>
-      <div class="qty">
-        <button type="button" onclick="changeQty('${item.id}',-1)">−</button>
-        <b>${item.quantity}</b>
-        <button type="button" onclick="changeQty('${item.id}',1)">+</button>
-      </div>
+      <button class="remove" onclick="removeFromCart('${item.service_id}')">Retirer</button>
     </div>
   `).join("");
 }
 
-function changeQty(id,change){
-  if(!cart[id]) return;
-  cart[id].quantity += change;
-  if(cart[id].quantity <= 0) delete cart[id];
-  if(cart[id] && cart[id].quantity > 20) cart[id].quantity = 20;
-  updateCart();
-}
-
-function addToCart(id){
-  const service = services.find(item=>item.id===id);
-  if(!service || !service.available_at_launch) return;
-
-  if(!cart[id]) cart[id] = {id:service.id,name:service.name,quantity:0};
-  if(cart[id].quantity < 20) cart[id].quantity++;
-  updateCart();
-
-  document.getElementById("panier").scrollIntoView({behavior:"smooth"});
-}
-
-function renderServices(){
-  const container = document.getElementById("services");
-
-  if(!services.length){
-    container.innerHTML = '<p class="loading">Aucun service disponible pour le moment.</p>';
+function goCheckout() {
+  if (!cart.length) {
+    alert("Ajoutez d'abord un service disponible.");
+    showScreen("shop");
     return;
   }
-
-  container.innerHTML = services.map(service=>{
-    const available = service.available_at_launch === true;
-    const image = serviceImages[service.name] ||
-      "https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg";
-
-    return `
-      <article class="service-card">
-        <img src="${image}" alt="${escapeHTML(service.name)}" loading="lazy">
-        <div class="service-content">
-          <h3>${escapeHTML(service.name)}</h3>
-          <p>${escapeHTML(service.description || "Contactez-nous pour plus d'informations.")}</p>
-          <div class="price">Tarif sur devis</div>
-          <div>
-            <span class="status ${available ? "available":"unavailable"}">
-              ${available ? "Disponible":"Bientôt disponible"}
-            </span>
-          </div>
-          <button class="${available ? "primary":"outline"}"
-            ${available ? "" : "disabled"}
-            onclick="addToCart('${service.id}')">
-            ${available ? "Ajouter au panier":"Indisponible"}
-          </button>
-        </div>
-      </article>
-    `;
-  }).join("");
+  showScreen("checkout");
 }
 
-async function loadServices(){
-  const {data,error} = await db
-    .from("velora_service_catalog")
-    .select("id,name,description,available_at_launch,active")
-    .eq("active",true)
-    .order("created_at",{ascending:true});
+function showResult(id,message,error=false) {
+  const el = document.getElementById(id);
+  el.style.display = "block";
+  el.classList.toggle("error",error);
+  el.textContent = message;
+}
 
-  if(error){
-    console.error(error);
-    document.getElementById("services").innerHTML =
-      '<p class="loading">Impossible de charger les services. Veuillez réessayer plus tard.</p>';
+function saveTracking(reference,code) {
+  try {
+    localStorage.setItem("velora_last_reference",reference);
+    localStorage.setItem("velora_last_code",code);
+  } catch(e) {}
+}
+
+function restoreTracking() {
+  try {
+    document.getElementById("trackReference").value =
+      localStorage.getItem("velora_last_reference") || "";
+    document.getElementById("trackCode").value =
+      localStorage.getItem("velora_last_code") || "";
+  } catch(e) {}
+}
+
+document.getElementById("orderForm").addEventListener("submit",async function(e) {
+  e.preventDefault();
+
+  if (!supabaseClient) {
+    alert("Connexion Supabase impossible. Vérifie config.js.");
     return;
   }
-
-  services = data || [];
-  renderServices();
-}
-
-document.getElementById("orderForm").addEventListener("submit",async function(event){
-  event.preventDefault();
-
-  const items = Object.values(cart);
-  if(!items.length){
-    showMessage("orderMessage","Ajoutez au moins un service disponible dans votre panier.");
-    document.getElementById("boutique").scrollIntoView({behavior:"smooth"});
+  if (!cart.length) {
+    alert("Ton panier est vide.");
     return;
   }
 
   const button = document.getElementById("submitOrder");
   button.disabled = true;
-  button.textContent = "Enregistrement en cours...";
-  showMessage("orderMessage","Veuillez patienter...");
+  button.textContent = "Enregistrement...";
 
   const payload = {
     p_customer_name:document.getElementById("customerName").value.trim(),
     p_phone:document.getElementById("phone").value.trim(),
     p_neighborhood:document.getElementById("neighborhood").value.trim(),
-    p_service_address:document.getElementById("address").value.trim() || null,
-    p_requested_date:document.getElementById("date").value || null,
-    p_requested_time:document.getElementById("time").value || null,
-    p_notes:document.getElementById("notes").value.trim() || null,
-    p_items:items.map(item=>({
-      service_id:item.id,
-      quantity:item.quantity
+    p_service_address:document.getElementById("address").value.trim(),
+    p_requested_date:document.getElementById("requestedDate").value || null,
+    p_requested_time:document.getElementById("requestedTime").value || null,
+    p_notes:document.getElementById("notes").value.trim(),
+    p_items:cart.map(x => ({
+      service_id:x.service_id,
+      quantity:x.quantity
     }))
   };
 
-  try{
-    const {data,error} = await db.rpc("create_velora_order",payload);
-    if(error) throw error;
+  try {
+    const {data,error} = await supabaseClient.rpc("create_velora_order",payload);
+    if (error) throw error;
 
-    const order = Array.isArray(data) ? data[0] : data;
-    if(!order || !order.order_reference || !order.tracking_code){
-      throw new Error("La commande a été traitée, mais les informations de suivi n'ont pas été reçues. Contactez VELORA.");
+    const result = Array.isArray(data) ? data[0] : data;
+    if (!result || !result.order_reference || !result.tracking_code) {
+      throw new Error("La réponse de création de commande est incomplète.");
     }
 
-    document.getElementById("orderReference").textContent = order.order_reference;
-    document.getElementById("trackingCode").textContent = order.tracking_code;
-    document.getElementById("orderResult").style.display = "block";
-    showMessage("orderMessage","Votre demande a bien été enregistrée.");
+    const reference = result.order_reference;
+    const code = result.tracking_code;
+    saveTracking(reference,code);
+
+    const box = document.getElementById("orderResult");
+    box.style.display = "block";
+    box.classList.remove("error");
+    box.innerHTML = `
+      <h3>Commande enregistrée !</h3>
+      <p>Votre référence : <strong id="newReference"></strong></p>
+      <p>Votre code privé : <strong id="newCode"></strong></p>
+      <p>Conservez ces deux informations pour suivre votre commande.</p>
+      <button class="small-btn" onclick="copyTracking()">Copier les informations</button>
+      <button class="small-btn" onclick="showScreen('tracking');restoreTracking()">Suivre ma commande</button>
+    `;
+    document.getElementById("newReference").textContent = reference;
+    document.getElementById("newCode").textContent = code;
 
     const message =
-`Bonjour VELORA,
+      "Bonjour VELORA, ma commande a été enregistrée.\n" +
+      "Référence : " + reference +
+      "\nNom : " + payload.p_customer_name +
+      "\nMerci de me confirmer la prise en charge.";
 
-Je viens d'envoyer une demande sur votre site.
+    cart = [];
+    renderCart();
 
-Référence : ${order.order_reference}
-Nom : ${payload.p_customer_name}
-Téléphone : ${payload.p_phone}
-Quartier : ${payload.p_neighborhood}
-
-Services :
-${items.map(item=>`- ${item.name} x ${item.quantity}`).join("\n")}
-
-Merci de me contacter pour confirmer le devis et les modalités.`;
-
-    cart = {};
-    updateCart();
-    this.reset();
-
-    document.getElementById("orderResult").scrollIntoView({behavior:"smooth"});
-    setTimeout(()=>{
-      location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    },1200);
-
-  }catch(error){
-    console.error(error);
-    showMessage("orderMessage",
-      "La demande n'a pas pu être enregistrée : " + (error.message || "erreur inconnue") +
-      ". Vérifiez votre connexion ou contactez-nous sur WhatsApp.");
-  }finally{
+    window.open(
+      "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  } catch(err) {
+    showResult("orderResult","Erreur : " + (err.message || "Impossible d'enregistrer la commande."),true);
+  } finally {
     button.disabled = false;
-    button.textContent = "Envoyer ma demande";
+    button.textContent = "Enregistrer ma commande";
   }
 });
 
-document.getElementById("trackingForm").addEventListener("submit",async function(event){
-  event.preventDefault();
+function copyTracking() {
+  const reference = document.getElementById("newReference").textContent;
+  const code = document.getElementById("newCode").textContent;
+  const content = "VELORA\nRéférence : " + reference + "\nCode privé : " + code;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(content).then(() => alert("Informations copiées."));
+  } else {
+    alert(content);
+  }
+}
+
+const statusNames = {
+  pending:"En attente",
+  confirmed:"Confirmée",
+  in_progress:"En cours",
+  completed:"Terminée",
+  cancelled:"Annulée"
+};
+
+async function trackOrder() {
+  if (!supabaseClient) {
+    showResult("trackingResult","Connexion Supabase impossible.",true);
+    return;
+  }
 
   const reference = document.getElementById("trackReference").value.trim();
   const code = document.getElementById("trackCode").value.trim();
-  const result = document.getElementById("trackResult");
 
-  result.style.display = "block";
-  result.textContent = "Recherche en cours...";
-
-  try{
-    const {data,error} = await db.rpc("track_velora_order",{
-      p_reference:reference,
-      p_tracking_code:code
-    });
-    if(error) throw error;
-
-    const order = Array.isArray(data) ? data[0] : data;
-    if(!order){
-      result.textContent = "Aucune commande trouvée. Vérifiez votre référence et votre code privé.";
-      return;
-    }
-
-    const statuses = {
-      pending:"En attente de confirmation",
-      confirmed:"Confirmée",
-      in_progress:"Nettoyage en cours",
-      completed:"Terminée",
-      cancelled:"Annulée"
-    };
-
-    result.innerHTML =
-      `<strong>Référence :</strong> ${escapeHTML(order.order_reference)}<br>`+
-      `<strong>Statut :</strong> ${escapeHTML(statuses[order.order_status] || order.order_status)}<br>`+
-      `<strong>Date de demande :</strong> ${new Date(order.created_at).toLocaleDateString("fr-FR")}`;
-
-  }catch(error){
-    console.error(error);
-    result.textContent = "Impossible de consulter le suivi pour le moment. Réessayez plus tard.";
+  if (!reference || !code) {
+    showResult("trackingResult","Saisis ta référence et ton code privé.",true);
+    return;
   }
-});
 
-if(!config || !config.supabaseUrl || !config.supabaseKey || !window.supabase){
-  document.getElementById("services").innerHTML =
-    '<p class="loading">Configuration du site incomplète. Contactez le responsable VELORA.</p>';
-  showMessage("orderMessage","La connexion au service de réservation n'est pas configurée.");
-}else{
-  db = window.supabase.createClient(config.supabaseUrl,config.supabaseKey);
-  loadServices();
+  const {data,error} = await supabaseClient.rpc("track_velora_order",{
+    p_reference:reference,
+    p_tracking_code:code
+  });
+
+  if (error) {
+    showResult("trackingResult","Erreur lors du suivi : " + error.message,true);
+    return;
+  }
+
+  if (!data || !data.length) {
+    showResult("trackingResult","Commande introuvable. Vérifie ta référence et ton code privé.",true);
+    return;
+  }
+
+  const order = data[0];
+  const status = statusNames[order.order_status] || order.order_status;
+
+  showResult(
+    "trackingResult",
+    "Commande : " + order.order_reference +
+    "\nStatut : " + status +
+    "\nDate de commande : " + new Date(order.created_at).toLocaleString("fr-FR")
+  );
 }
 
-updateCart();
+function contactBox(name) {
+  const message = "Bonjour VELORA, je souhaite obtenir des informations sur " + name + ".";
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),"_blank");
+}
+
+/* ADMINISTRATION */
+
+async function adminLogin() {
+  if (!supabaseClient) {
+    showResult("adminMessage","Connexion Supabase impossible.",true);
+    return;
+  }
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  const {data,error} = await supabaseClient.auth.signInWithPassword({
+    email,password
+  });
+
+  if (error) {
+    showResult("adminMessage","Connexion refusée : " + error.message,true);
+    return;
+  }
+
+  const {data:isAdmin,error:adminError} = await supabaseClient.rpc("is_admin");
+
+  if (adminError || isAdmin !== true) {
+    await supabaseClient.auth.signOut();
+    showResult("adminMessage","Ce compte n'a pas les droits administrateur.",true);
+    return;
+  }
+
+  adminUser = data.user;
+  document.getElementById("adminLogin").style.display = "none";
+  document.getElementById("adminDashboard").style.display = "block";
+  await loadAdminOrders();
+}
+
+async function checkAdminSession() {
+  if (!supabaseClient) return;
+
+  const {data} = await supabaseClient.auth.getSession();
+  if (!data.session) return;
+
+  const {data:isAdmin,error} = await supabaseClient.rpc("is_admin");
+
+  if (!error && isAdmin === true) {
+    adminUser = data.session.user;
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminDashboard").style.display = "block";
+    await loadAdminOrders();
+  }
+}
+
+async function loadAdminOrders() {
+  if (!supabaseClient) return;
+
+  const area = document.getElementById("adminOrders");
+  area.textContent = "Chargement des commandes...";
+
+  const {data,error} = await supabaseClient
+    .from("velora_orders")
+    .select("id,reference,customer_name,phone,neighborhood,service_address,requested_date,requested_time,notes,status,created_at")
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    area.textContent = "Impossible de charger les commandes : " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    area.textContent = "Aucune commande pour le moment.";
+    return;
+  }
+
+  area.innerHTML = "";
+
+  data.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "order-row";
+    card.style.display = "block";
+
+    const title = document.createElement("h3");
+    title.textContent = order.reference;
+    title.style.color = "#1455c0";
+
+    const details = document.createElement("p");
+    details.style.whiteSpace = "pre-line";
+    details.style.fontSize = "13px";
+    details.style.lineHeight = "1.7";
+    details.textContent =
+      "Client : " + order.customer_name +
+      "\nTéléphone : " + order.phone +
+      "\nQuartier : " + order.neighborhood +
+      "\nAdresse : " + (order.service_address || "Non précisée") +
+      "\nDate souhaitée : " + (order.requested_date || "Non précisée") +
+      "\nHeure : " + (order.requested_time || "Non précisée") +
+      "\nNotes : " + (order.notes || "Aucune") +
+      "\nStatut : " + (statusNames[order.status] || order.status);
+
+    const select = document.createElement("select");
+    ["pending","confirmed","in_progress","completed","cancelled"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = statusNames[value];
+      if (order.status === value) option.selected = true;
+      select.appendChild(option);
+    });
+
+    const update = document.createElement("button");
+    update.className = "small-btn";
+    update.textContent = "Enregistrer le statut";
+    update.onclick = () => updateOrderStatus(order.id,select.value);
+
+    card.appendChild(title);
+    card.appendChild(details);
+    card.appendChild(select);
+    card.appendChild(update);
+    area.appendChild(card);
+  });
+}
+
+async function updateOrderStatus(id,status) {
+  const {error} = await supabaseClient
+    .from("velora_orders")
+    .update({status})
+    .eq("id",id);
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  alert("Statut mis à jour.");
+  await loadAdminOrders();
+}
+
+async function adminLogout() {
+  await supabaseClient.auth.signOut();
+  adminUser = null;
+  document.getElementById("adminLogin").style.display = "block";
+  document.getElementById("adminDashboard").style.display = "none";
+}
+
+renderCart();
+restoreTracking();
+
+/* Affichage de l'animation au premier chargement */
+window.addEventListener("load",() => {
+  setTimeout(() => {
+    document.getElementById("intro").classList.add("hide");
+  },3000);
+});
 </script>
 
 </body>
 </html>
+
