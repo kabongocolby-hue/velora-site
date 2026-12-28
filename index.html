@@ -1,335 +1,241 @@
-
+ 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1455c0">
-<meta name="description" content="VELORA, nettoyage de tapis et moquettes à Kolwezi. Demandez votre devis sur WhatsApp.">
-<title>VELORA | Nettoyage de tapis et moquettes</title>
+<title>VELORA | Boutique & réservation</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
 <style>
-:root {
-  --blue: #1455c0;
-  --dark: #102b50;
-  --light: #eef5ff;
-  --text: #26364b;
-  --white: #ffffff;
+:root{
+  --blue:#1455c0;
+  --dark:#102b50;
+  --light:#eef5ff;
+  --white:#fff;
+  --text:#243247;
+  --muted:#6b7890;
+  --border:#dce6f3;
+  --green:#16834a;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f7f9fc;
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--white);
-  color: var(--text);
-  line-height: 1.6;
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:white;
+  box-shadow:0 2px 12px #102b5012;
 }
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 7%;
-  background: white;
-  box-shadow: 0 2px 15px #102b5010;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+.nav{
+  max-width:1150px;
+  margin:auto;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
-
-.logo {
-  font-size: 28px;
-  font-weight: 900;
-  color: var(--blue);
-  letter-spacing: 2px;
+.logo{
+  color:var(--blue);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
 }
-
-nav {
-  display: flex;
-  gap: 22px;
-  align-items: center;
+.logo small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+  font-weight:600;
 }
-
-nav a {
-  color: var(--dark);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
+nav{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
 }
-
-.lang {
-  border: 1px solid var(--blue);
-  color: var(--blue);
-  background: white;
-  padding: 8px 14px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-weight: bold;
+nav a{
+  color:var(--dark);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
 }
-
-.hero {
-  padding: 75px 7%;
-  background: linear-gradient(120deg, #eef5ff, #ffffff);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
+nav a:hover{color:var(--blue)}
+.cart-link{
+  background:var(--blue);
+  color:white;
+  padding:10px 14px;
+  border-radius:25px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
 }
-
-.tag {
-  display: inline-block;
-  color: var(--blue);
-  background: #dceaff;
-  padding: 7px 14px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: bold;
-  margin-bottom: 18px;
+.hero{
+  background:linear-gradient(120deg,#102b50ed,#1455c0d9),
+  url("https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg");
+  background-size:cover;
+  background-position:center;
+  color:white;
+  padding:75px 20px;
 }
-
-.hero h1 {
-  font-size: clamp(34px, 5vw, 55px);
-  color: var(--dark);
-  line-height: 1.12;
-  margin-bottom: 20px;
+.hero-inner{max-width:1100px;margin:auto}
+.hero h1{
+  max-width:650px;
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.08;
+  margin:0 0 18px;
 }
-
-.hero h1 span { color: var(--blue); }
-
-.hero p {
-  font-size: 17px;
-  max-width: 520px;
-  margin-bottom: 27px;
+.hero p{
+  max-width:570px;
+  line-height:1.7;
+  font-size:17px;
+  color:#eaf2ff;
 }
-
-.btn {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  text-decoration: none;
-  padding: 14px 23px;
-  border-radius: 9px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-  font-size: 15px;
-  transition: 0.2s;
+.primary,.secondary,.outline{
+  display:inline-block;
+  border:0;
+  border-radius:9px;
+  padding:13px 19px;
+  font-weight:bold;
+  text-decoration:none;
 }
-
-.btn:hover {
-  background: #0d429d;
-  transform: translateY(-2px);
+.primary{background:var(--blue);color:white}
+.hero .primary{background:white;color:var(--blue);margin-top:12px}
+.secondary{background:#e9f1ff;color:var(--blue)}
+.outline{background:white;border:1px solid var(--border);color:var(--dark)}
+section{padding:55px 18px}
+.container{max-width:1100px;margin:auto}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:30px;color:var(--dark);margin:0 0 9px}
+.section-title p{color:var(--muted);margin:0;line-height:1.6}
+.intro-grid,.service-grid,.plans-grid,.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
-
-.hero-photo {
-  width: 100%;
-  height: 390px;
-  object-fit: cover;
-  border-radius: 22px;
-  box-shadow: 0 15px 45px #1455c025;
+.info-card,.service-card,.plan-card,.panel,.step{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 5px 18px #102b5009;
 }
-
-.photo-note {
-  font-size: 11px;
-  color: #718096;
-  margin-top: 8px;
-  text-align: right;
+.info-card h3,.step h3{color:var(--dark);margin-top:0}
+.info-card p,.step p{color:var(--muted);line-height:1.6;font-size:14px}
+.icon{
+  width:43px;height:43px;border-radius:12px;
+  display:grid;place-items:center;
+  background:var(--light);font-size:22px;margin-bottom:12px;
 }
-
-section { padding: 75px 7%; }
-
-.section-title {
-  text-align: center;
-  margin-bottom: 38px;
+.service-card{padding:0;overflow:hidden}
+.service-card img{
+  width:100%;height:175px;object-fit:cover;display:block;
 }
-
-.section-title h2 {
-  font-size: 32px;
-  color: var(--dark);
-  margin-bottom: 8px;
+.service-content{padding:17px}
+.service-content h3{margin:0 0 8px;color:var(--dark)}
+.service-content p{font-size:13px;line-height:1.5;color:var(--muted);min-height:40px}
+.price{font-weight:bold;color:var(--blue);font-size:14px}
+.status{
+  display:inline-block;
+  padding:6px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+  margin:8px 0 12px;
 }
-
-.section-title p { color: #66758a; }
-
-.service-card {
-  max-width: 720px;
-  margin: auto;
-  padding: 35px;
-  background: var(--light);
-  border-radius: 18px;
-  text-align: center;
+.available{background:#e4f6eb;color:var(--green)}
+.unavailable{background:#fff1df;color:#9b5a00}
+.service-content button{width:100%}
+button:disabled{opacity:.45;cursor:not-allowed}
+.plans-section{background:#eef5ff}
+.plan-card{text-align:center}
+.plan-card h3{color:var(--blue);font-size:22px}
+.credits{font-size:30px;font-weight:900;color:var(--dark);margin:12px}
+.plan-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.plan-card .primary{width:100%;margin-top:12px}
+.tag{
+  background:#e9f1ff;color:var(--blue);
+  padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;
 }
-
-.service-card .service-icon {
-  font-size: 55px;
+#boutique{background:#f7f9fc}
+#panier{background:white}
+.cart-empty{text-align:center;color:var(--muted);padding:20px}
+.cart-item{
+  display:flex;justify-content:space-between;gap:12px;
+  border-bottom:1px solid var(--border);padding:13px 0;
 }
-
-.service-card h3 {
-  color: var(--dark);
-  font-size: 23px;
-  margin: 12px 0;
+.cart-item strong{color:var(--dark)}
+.cart-item small{display:block;color:var(--muted);margin-top:5px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{
+  border:1px solid var(--border);background:white;
+  border-radius:7px;width:28px;height:28px;color:var(--blue);
 }
-
-.service-card p { margin-bottom: 20px; }
-
-.gallery {
-  background: #f8fbff;
+.form-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
 }
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold;color:var(--dark)}
+input,select,textarea{
+  width:100%;padding:12px;border:1px solid var(--border);
+  border-radius:8px;background:white;color:var(--text);
 }
-
-.gallery-card {
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 8px 25px #102b5010;
+textarea{min-height:90px;resize:vertical}
+.help{font-size:12px;color:var(--muted);line-height:1.5}
+.total-line{
+  display:flex;justify-content:space-between;
+  border-top:1px solid var(--border);
+  padding-top:15px;margin-top:15px;font-weight:bold;
 }
-
-.gallery-card img {
-  width: 100%;
-  height: 270px;
-  object-fit: cover;
-  display: block;
+.notice{
+  padding:13px;border-radius:9px;background:#eef5ff;
+  color:var(--dark);font-size:13px;line-height:1.6;margin:15px 0;
 }
-
-.gallery-card h3 {
-  color: var(--dark);
-  padding: 15px 17px 3px;
-  font-size: 17px;
+.result{
+  display:none;background:#e7f7ed;border:1px solid #b9e5c8;
+  border-radius:12px;padding:16px;margin-top:18px;
 }
-
-.gallery-card p {
-  padding: 0 17px 18px;
-  color: #718096;
-  font-size: 13px;
+.result strong{color:#116b39}
+.track-result{
+  display:none;padding:14px;background:#eef5ff;
+  border-radius:9px;margin-top:14px;line-height:1.7;
 }
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+footer{
+  background:var(--dark);color:white;padding:35px 18px;text-align:center;
 }
-
-.step {
-  background: white;
-  border: 1px solid #e2eaf5;
-  padding: 25px;
-  border-radius: 14px;
-  text-align: center;
+footer p{color:#d6e3f6;font-size:13px;line-height:1.7}
+footer a{color:white}
+.whatsapp{
+  position:fixed;right:17px;bottom:17px;z-index:30;
+  background:#1cbd62;color:white;text-decoration:none;
+  border-radius:50px;padding:14px 18px;font-weight:bold;
+  box-shadow:0 5px 18px #0003;
 }
-
-.step strong {
-  display: block;
-  color: var(--blue);
-  font-size: 25px;
-  margin-bottom: 8px;
+.loading{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:760px){
+  .nav{align-items:flex-start;flex-direction:column}
+  nav{gap:12px}
+  .intro-grid,.service-grid,.plans-grid,.steps-grid{grid-template-columns:1fr}
+  .hero{padding:58px 20px}
+  section{padding:42px 15px}
 }
-
-.booking {
-  background: var(--light);
-}
-
-.booking-form {
-  max-width: 650px;
-  margin: auto;
-  background: white;
-  padding: 30px;
-  border-radius: 18px;
-  box-shadow: 0 10px 35px #102b5010;
-}
-
-.field { margin-bottom: 17px; }
-
-.field label {
-  display: block;
-  color: var(--dark);
-  font-weight: bold;
-  margin-bottom: 7px;
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d5dfec;
-  border-radius: 8px;
-  font-size: 15px;
-  font-family: inherit;
-  background: white;
-}
-
-.field textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-.booking-form .btn { width: 100%; }
-
-.note {
-  font-size: 13px;
-  color: #718096;
-  margin-top: 12px;
-  text-align: center;
-}
-
-.contact {
-  text-align: center;
-}
-
-.contact p { margin: 10px 0; }
-
-footer {
-  background: var(--dark);
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-}
-
-footer strong { color: #8eb9ff; }
-
-footer small {
-  display: block;
-  margin-top: 10px;
-  color: #c5d4e9;
-}
-
-@media (max-width: 750px) {
-  header { padding: 14px 5%; }
-  nav { gap: 10px; }
-  nav a { font-size: 12px; }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 50px 6%;
-  }
-
-  .hero-photo { height: 280px; }
-
-  .gallery-grid { grid-template-columns: 1fr; }
-
-  .gallery-card img { height: 250px; }
-
-  .steps { grid-template-columns: 1fr; }
-
-  section { padding: 55px 6%; }
-}
-
-@media (max-width: 420px) {
-  nav a { display: none; }
-  .logo { font-size: 24px; }
-  .booking-form { padding: 20px; }
+@media(max-width:480px){
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  nav a{font-size:12px}
 }
 </style>
 </head>
@@ -337,422 +243,523 @@ footer small {
 <body>
 
 <header>
-  <div class="logo">VELORA.</div>
-
-  <nav>
-    <a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a>
-    <a href="#service" data-fr="Service" data-en="Service">Service</a>
-    <a href="#galerie" data-fr="Galerie" data-en="Gallery">Galerie</a>
-    <a href="#reservation" data-fr="Réservation" data-en="Booking">Réservation</a>
-    <button class="lang" onclick="toggleLanguage()">EN</button>
-  </nav>
+  <div class="nav">
+    <div class="logo">VELORA<small>PROPRETÉ • CONFORT • BIEN-ÊTRE</small></div>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#boxplus">BOX PLUS</a>
+      <a href="#suivi">Suivi</a>
+      <a class="cart-link" href="#panier">Panier (<span id="cartCount">0</span>)</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-
 <section class="hero" id="accueil">
-  <div>
-    <span class="tag"
-      data-fr="VOTRE PARTENAIRE PROPRETÉ À KOLWEZI"
-      data-en="YOUR CLEANING PARTNER IN KOLWEZI">
-      VOTRE PARTENAIRE PROPRETÉ À KOLWEZI
-    </span>
-
-    <h1
-      data-fr="Redonnons vie à vos <span>tapis.</span>"
-      data-en="Bring your <span>carpets</span> back to life.">
-      Redonnons vie à vos <span>tapis.</span>
-    </h1>
-
-    <p
-      data-fr="VELORA prend soin de vos tapis et moquettes grâce à un nettoyage soigné, pour un intérieur plus propre et plus agréable."
-      data-en="VELORA takes care of your carpets and rugs with careful cleaning, for a cleaner and more comfortable home.">
-      VELORA prend soin de vos tapis et moquettes grâce à un nettoyage soigné, pour un intérieur plus propre et plus agréable.
+  <div class="hero-inner">
+    <span class="tag">VOTRE SERVICE DE NETTOYAGE À KOLWEZI</span>
+    <h1>Un intérieur plus propre, une vie plus saine !</h1>
+    <p>
+      VELORA prend soin de vos tapis, moquettes et de vos espaces.
+      Découvrez nos services et faites votre demande directement en ligne.
     </p>
-
-    <a href="#reservation" class="btn"
-      data-fr="Réserver maintenant"
-      data-en="Book now">Réserver maintenant</a>
-  </div>
-
-  <div>
-    <img
-      class="hero-photo"
-      src="https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg"
-      alt="Aspirateur sur un tapis"
-      loading="eager">
-
-    <p class="photo-note"
-      data-fr="Photo illustrative — Pexels"
-      data-en="Illustrative photo — Pexels">
-      Photo illustrative — Pexels
-    </p>
-  </div>
-</section>
-
-<section id="service">
-  <div class="section-title">
-    <h2 data-fr="Notre service" data-en="Our service">Notre service</h2>
-    <p
-      data-fr="Une spécialité : le soin de vos tapis et moquettes."
-      data-en="One specialty: caring for your carpets and rugs.">
-      Une spécialité : le soin de vos tapis et moquettes.
-    </p>
-  </div>
-
-  <div class="service-card">
-    <div class="service-icon">🧽</div>
-
-    <h3
-      data-fr="Nettoyage de tapis et moquettes"
-      data-en="Carpet and rug cleaning">
-      Nettoyage de tapis et moquettes
-    </h3>
-
-    <p
-      data-fr="Nous vous proposons un nettoyage soigné pour redonner propreté et fraîcheur à vos tapis et moquettes. Contactez-nous pour obtenir un devis adapté à votre besoin."
-      data-en="We offer careful cleaning to restore freshness and cleanliness to your carpets and rugs. Contact us for a quote tailored to your needs.">
-      Nous vous proposons un nettoyage soigné pour redonner propreté et fraîcheur à vos tapis et moquettes. Contactez-nous pour obtenir un devis adapté à votre besoin.
-    </p>
-
-    <a href="#reservation" class="btn"
-      data-fr="Demander un devis"
-      data-en="Request a quote">Demander un devis</a>
-  </div>
-</section>
-
-<section class="gallery" id="galerie">
-  <div class="section-title">
-    <h2 data-fr="Galerie photos" data-en="Photo gallery">
-      Galerie photos
-    </h2>
-
-    <p
-      data-fr="La propreté et le soin au cœur de notre démarche."
-      data-en="Cleanliness and care at the heart of our approach.">
-      La propreté et le soin au cœur de notre démarche.
-    </p>
-  </div>
-
-  <div class="gallery-grid">
-
-    <div class="gallery-card">
-      <img
-        src="https://images.pexels.com/photos/6197050/pexels-photo-6197050.jpeg"
-        alt="Femme noire utilisant un aspirateur"
-        loading="lazy">
-
-      <h3
-        data-fr="Le soin de votre intérieur"
-        data-en="Caring for your home">
-        Le soin de votre intérieur
-      </h3>
-
-      <p
-        data-fr="Un environnement propre et agréable."
-        data-en="A clean and pleasant environment.">
-        Un environnement propre et agréable.
-      </p>
-    </div>
-
-    <div class="gallery-card">
-      <img
-        src="https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg"
-        alt="Nettoyage d'un tapis avec un aspirateur"
-        loading="lazy">
-
-      <h3
-        data-fr="Le nettoyage des tapis"
-        data-en="Carpet cleaning">
-        Le nettoyage des tapis
-      </h3>
-
-      <p
-        data-fr="Une attention particulière aux surfaces textiles."
-        data-en="Special care for textile surfaces.">
-        Une attention particulière aux surfaces textiles.
-      </p>
-    </div>
-
-    <div class="gallery-card">
-      <img
-        src="https://images.pexels.com/photos/6195110/pexels-photo-6195110.jpeg"
-        alt="Professionnel noir avec un outil de nettoyage"
-        loading="lazy">
-
-      <h3
-        data-fr="Le professionnalisme"
-        data-en="Professionalism">
-        Le professionnalisme
-      </h3>
-
-      <p
-        data-fr="Le sérieux et le soin dans chaque intervention."
-        data-en="Care and attention in every service.">
-        Le sérieux et le soin dans chaque intervention.
-      </p>
-    </div>
-
+    <a class="primary" href="#boutique">Découvrir nos services</a>
   </div>
 </section>
 
 <section>
-  <div class="section-title">
-    <h2 data-fr="Comment ça marche ?"
-      data-en="How does it work?">
-      Comment ça marche ?
-    </h2>
-
-    <p data-fr="Réserver chez VELORA, c'est simple."
-      data-en="Booking with VELORA is simple.">
-      Réserver chez VELORA, c'est simple.
-    </p>
-  </div>
-
-  <div class="steps">
-    <div class="step">
-      <strong>01</strong>
-      <p data-fr="Remplissez le formulaire de réservation."
-        data-en="Fill in the booking form.">
-        Remplissez le formulaire de réservation.
-      </p>
+  <div class="container">
+    <div class="section-title">
+      <h2>Bienvenue chez VELORA</h2>
+      <p>Une expérience simple pour demander un nettoyage à Kolwezi.</p>
     </div>
-
-    <div class="step">
-      <strong>02</strong>
-      <p data-fr="Envoyez votre demande sur WhatsApp."
-        data-en="Send your request on WhatsApp.">
-        Envoyez votre demande sur WhatsApp.
-      </p>
-    </div>
-
-    <div class="step">
-      <strong>03</strong>
-      <p data-fr="Nous vous contactons pour confirmer les détails."
-        data-en="We contact you to confirm the details.">
-        Nous vous contactons pour confirmer les détails.
-      </p>
+    <div class="intro-grid">
+      <div class="info-card">
+        <div class="icon">🧼</div>
+        <h3>Un nettoyage soigné</h3>
+        <p>Nous accordons une attention particulière à la propreté de vos tapis et moquettes.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏠</div>
+        <h3>Un service pratique</h3>
+        <p>Nous récupérons vos tapis à domicile et nous vous les rapportons après nettoyage.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">📍</div>
+        <h3>À Kolwezi</h3>
+        <p>VELORA couvre les différents quartiers de la ville de Kolwezi.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="booking" id="reservation">
-  <div class="section-title">
-    <h2 data-fr="Réservez votre nettoyage"
-      data-en="Book your cleaning">
-      Réservez votre nettoyage
-    </h2>
-
-    <p data-fr="Complétez les informations ci-dessous."
-      data-en="Complete the information below.">
-      Complétez les informations ci-dessous.
+<section id="boutique">
+  <div class="container">
+    <div class="section-title">
+      <h2>Notre boutique</h2>
+      <p>Choisissez les services qui vous intéressent et ajoutez-les à votre panier.</p>
+    </div>
+    <div id="services" class="service-grid">
+      <div class="loading">Chargement des services...</div>
+    </div>
+    <p class="help" style="text-align:center;margin-top:18px">
+      Les services indiqués comme bientôt disponibles ne peuvent pas encore être commandés.
     </p>
   </div>
-
-  <form class="booking-form" id="bookingForm">
-
-    <div class="field">
-      <label for="name" data-fr="Votre nom complet"
-        data-en="Your full name">Votre nom complet</label>
-
-      <input id="name" type="text" required
-        placeholder="Ex. Jean Mukendi">
-    </div>
-
-    <div class="field">
-      <label for="phone" data-fr="Votre numéro de téléphone"
-        data-en="Your phone number">Votre numéro de téléphone</label>
-
-      <input id="phone" type="tel" required
-        placeholder="+243...">
-    </div>
-
-    <div class="field">
-      <label for="type" data-fr="Type de tapis"
-        data-en="Carpet type">Type de tapis</label>
-
-      <select id="type" required>
-        <option value=""
-          data-fr="Choisissez une option"
-          data-en="Choose an option">
-          Choisissez une option
-        </option>
-
-        <option value="Tapis"
-          data-fr="Tapis" data-en="Rug">Tapis</option>
-
-        <option value="Moquette"
-          data-fr="Moquette" data-en="Carpet">Moquette</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label for="size" data-fr="Dimensions approximatives"
-        data-en="Approximate dimensions">
-        Dimensions approximatives
-      </label>
-
-      <input id="size" type="text" required
-        placeholder="Ex. 2 m × 3 m">
-    </div>
-
-    <div class="field">
-      <label for="area" data-fr="Votre quartier à Kolwezi"
-        data-en="Your neighborhood in Kolwezi">
-        Votre quartier à Kolwezi
-      </label>
-
-      <input id="area" type="text" required
-        placeholder="Ex. Dilala">
-    </div>
-
-    <div class="field">
-      <label for="date" data-fr="Date souhaitée"
-        data-en="Preferred date">Date souhaitée</label>
-
-      <input id="date" type="date" required>
-    </div>
-
-    <div class="field">
-      <label for="details"
-        data-fr="Informations supplémentaires (facultatif)"
-        data-en="Additional information (optional)">
-        Informations supplémentaires (facultatif)
-      </label>
-
-      <textarea id="details"
-        placeholder="Décrivez votre demande..."></textarea>
-    </div>
-
-    <button type="submit" class="btn"
-      data-fr="Envoyer ma réservation sur WhatsApp"
-      data-en="Send my booking on WhatsApp">
-      Envoyer ma réservation sur WhatsApp
-    </button>
-
-    <p class="note"
-      data-fr="WhatsApp s'ouvrira avec votre demande. Vous devrez appuyer sur Envoyer pour nous la transmettre."
-      data-en="WhatsApp will open with your request. You must tap Send to submit it.">
-      WhatsApp s'ouvrira avec votre demande. Vous devrez appuyer sur Envoyer pour nous la transmettre.
-    </p>
-
-  </form>
 </section>
 
-<section class="contact">
-  <div class="section-title">
-    <h2 data-fr="Contactez-nous" data-en="Contact us">
-      Contactez-nous
-    </h2>
-
-    <p data-fr="Nous sommes à votre écoute."
-      data-en="We are here to help.">
-      Nous sommes à votre écoute.
-    </p>
+<section class="plans-section" id="boxplus">
+  <div class="container">
+    <div class="section-title">
+      <h2>Nos formules BOX PLUS</h2>
+      <p>Une formule mensuelle renouvelable chaque mois, sans engagement à long terme.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <span class="tag">SILVER</span>
+        <h3>BOX SILVER</h3>
+        <div class="credits">3 crédits</div>
+        <p>Une formule pour découvrir les avantages de BOX PLUS.</p>
+        <p>Tarif mensuel communiqué par notre équipe.</p>
+        <button class="primary" onclick="askPlan('BOX SILVER - 3 crédits par mois')">Demander les informations</button>
+      </div>
+      <div class="plan-card">
+        <span class="tag">GOLD</span>
+        <h3>BOX GOLD</h3>
+        <div class="credits">6 crédits</div>
+        <p>Une formule avec davantage de crédits pour vos besoins réguliers.</p>
+        <p>Tarif mensuel communiqué par notre équipe.</p>
+        <button class="primary" onclick="askPlan('BOX GOLD - 6 crédits par mois')">Demander les informations</button>
+      </div>
+      <div class="plan-card">
+        <span class="tag">PREMIUM</span>
+        <h3>BOX PREMIUM</h3>
+        <div class="credits">10 crédits</div>
+        <p>Une formule conçue pour des besoins de nettoyage plus fréquents.</p>
+        <p>Tarif mensuel communiqué par notre équipe.</p>
+        <button class="primary" onclick="askPlan('BOX PREMIUM - 10 crédits par mois')">Demander les informations</button>
+      </div>
+    </div>
+    <div class="notice">
+      Les tarifs et les modalités d'utilisation des crédits sont communiqués avant toute souscription.
+      Les tapis rouges événementiels font l'objet d'un devis personnalisé.
+    </div>
   </div>
-
-  <p><strong>VELORA</strong></p>
-  <p>📍 Kolwezi, République démocratique du Congo</p>
-  <p>📱 +243 901 774 382</p>
-
-  <a class="btn"
-    href="https://wa.me/243901774382"
-    target="_blank" rel="noopener">
-    WhatsApp
-  </a>
 </section>
 
+<section id="panier">
+  <div class="container">
+    <div class="section-title">
+      <h2>Votre panier</h2>
+      <p>Vérifiez les services sélectionnés avant d'envoyer votre demande.</p>
+    </div>
+    <div class="panel">
+      <div id="cartItems" class="cart-empty">Votre panier est vide.</div>
+      <div class="total-line">
+        <span>Total</span>
+        <span>Sur devis</span>
+      </div>
+      <p class="help">Le prix définitif sera communiqué après vérification de votre demande.</p>
+      <div style="margin-top:15px">
+        <a class="secondary" href="#boutique">Continuer mes achats</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="commande">
+  <div class="container">
+    <div class="section-title">
+      <h2>Finaliser ma demande</h2>
+      <p>Indiquez vos coordonnées pour que notre équipe puisse vous contacter.</p>
+    </div>
+    <div class="panel">
+      <form id="orderForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="customerName">Nom complet *</label>
+            <input id="customerName" required maxlength="100" placeholder="Votre nom">
+          </div>
+          <div class="field">
+            <label for="phone">Téléphone / WhatsApp *</label>
+            <input id="phone" required maxlength="25" placeholder="+243...">
+          </div>
+          <div class="field">
+            <label for="neighborhood">Quartier à Kolwezi *</label>
+            <input id="neighborhood" required maxlength="100" placeholder="Votre quartier">
+          </div>
+          <div class="field">
+            <label for="address">Adresse ou repère</label>
+            <input id="address" maxlength="200" placeholder="Avenue, numéro, repère...">
+          </div>
+          <div class="field">
+            <label for="date">Date souhaitée</label>
+            <input id="date" type="date">
+          </div>
+          <div class="field">
+            <label for="time">Heure souhaitée</label>
+            <select id="time">
+              <option value="">À convenir</option>
+              <option>Matin</option>
+              <option>Après-midi</option>
+              <option>Soir</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notes">Informations complémentaires</label>
+            <textarea id="notes" maxlength="1000" placeholder="Dimensions du tapis, état, détails utiles..."></textarea>
+          </div>
+        </div>
+        <div class="notice">
+          Votre demande sera enregistrée. Notre équipe vous contactera pour confirmer
+          la disponibilité, le prix et les modalités avant toute intervention.
+        </div>
+        <button class="primary" id="submitOrder" type="submit" style="width:100%">
+          Envoyer ma demande
+        </button>
+        <p id="orderMessage" class="help" role="status"></p>
+      </form>
+      <div id="orderResult" class="result">
+        <strong>Votre demande a été enregistrée !</strong>
+        <p>Référence : <b id="orderReference"></b></p>
+        <p>Code privé de suivi : <b id="trackingCode"></b></p>
+        <p class="help">Conservez ces deux informations. Elles vous permettront de consulter le statut de votre demande.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="suivi" class="plans-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Suivre ma demande</h2>
+      <p>Entrez votre référence et votre code privé pour consulter le statut.</p>
+    </div>
+    <div class="panel">
+      <form id="trackingForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="trackReference">Référence de commande</label>
+            <input id="trackReference" required placeholder="VEL-2026-XXXXXXXX">
+          </div>
+          <div class="field">
+            <label for="trackCode">Code privé de suivi</label>
+            <input id="trackCode" required maxlength="64" placeholder="Votre code de suivi">
+          </div>
+          <div class="field full">
+            <button class="primary" type="submit">Consulter le suivi</button>
+          </div>
+        </div>
+      </form>
+      <div id="trackResult" class="track-result" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2>Comment ça marche ?</h2>
+      <p>Trois étapes simples pour faire votre demande.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="icon">🛍️</div>
+        <h3>1. Choisissez</h3>
+        <p>Sélectionnez un service disponible et ajoutez-le à votre panier.</p>
+      </div>
+      <div class="step">
+        <div class="icon">📝</div>
+        <h3>2. Envoyez</h3>
+        <p>Remplissez vos coordonnées et transmettez votre demande.</p>
+      </div>
+      <div class="step">
+        <div class="icon">🤝</div>
+        <h3>3. Confirmez</h3>
+        <p>Notre équipe vous contacte pour convenir des détails et du tarif.</p>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <p><strong>VELORA</strong></p>
-
-  <p data-fr="Un intérieur plus propre, une vie plus saine !"
-    data-en="A cleaner home, a healthier life!">
-    Un intérieur plus propre, une vie plus saine !
-  </p>
-
-  <p>© <span id="year"></span> VELORA. Tous droits réservés.</p>
-
-  <small
-    data-fr="Photos illustratives : Pexels. Elles ne représentent pas nécessairement les réalisations de VELORA."
-    data-en="Illustrative photos: Pexels. They do not necessarily represent VELORA's work.">
-    Photos illustratives : Pexels. Elles ne représentent pas nécessairement les réalisations de VELORA.
-  </small>
+  <div class="logo" style="color:white">VELORA</div>
+  <p>Un intérieur plus propre, une vie plus saine !</p>
+  <p>Services de nettoyage à Kolwezi, République démocratique du Congo.</p>
+  <p>Contact WhatsApp : +243 901 774 382</p>
+  <p>© 2026 VELORA. Tous droits réservés.</p>
 </footer>
+
+<a class="whatsapp" href="https://wa.me/243901774382" target="_blank" rel="noopener">WhatsApp</a>
 
 <script>
 const WHATSAPP_NUMBER = "243901774382";
+const config = window.VELORA_CONFIG;
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+let db = null;
+let services = [];
+let cart = {};
 
-// Empêcher de choisir une date passée
-const dateInput = document.getElementById("date");
-const today = new Date();
-const localToday = new Date(
-  today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
+const serviceImages = {
+  "Nettoyage de tapis et moquettes":
+    "https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg",
+  "Nettoyage de fauteuils":
+    "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg",
+  "Nettoyage intérieur de voitures":
+    "https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg",
+  "Nettoyage de tapis rouges événementiels":
+    "https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg"
+};
 
-dateInput.min = localToday;
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
 
-// Formulaire WhatsApp
-document.getElementById("bookingForm").addEventListener("submit", function(e) {
-  e.preventDefault();
+function showMessage(elementId, message){
+  document.getElementById(elementId).textContent = message;
+}
 
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const type = document.getElementById("type").value;
-  const size = document.getElementById("size").value.trim();
-  const area = document.getElementById("area").value.trim();
-  const date = document.getElementById("date").value;
-  const details = document.getElementById("details").value.trim();
+function askPlan(plan){
+  const message = `Bonjour VELORA, je souhaite recevoir les informations concernant ${plan}.`;
+  location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
-  const message =
-`Bonjour VELORA ! 💙
+function updateCart(){
+  const count = Object.values(cart).reduce((sum,item)=>sum+item.quantity,0);
+  document.getElementById("cartCount").textContent = count;
 
-Je souhaite réserver un nettoyage.
+  const container = document.getElementById("cartItems");
+  const entries = Object.values(cart);
 
-Nom : ${name}
-Téléphone : ${phone}
-Type : ${type}
-Dimensions : ${size}
-Quartier : ${area}
-Date souhaitée : ${date}
-Informations supplémentaires : ${details || "Aucune"}
+  if(!entries.length){
+    container.className = "cart-empty";
+    container.textContent = "Votre panier est vide.";
+    return;
+  }
 
-Merci de me communiquer les modalités et le tarif.`;
+  container.className = "";
+  container.innerHTML = entries.map(item => `
+    <div class="cart-item">
+      <div>
+        <strong>${escapeHTML(item.name)}</strong>
+        <small>Tarif sur devis</small>
+      </div>
+      <div class="qty">
+        <button type="button" onclick="changeQty('${item.id}',-1)">−</button>
+        <b>${item.quantity}</b>
+        <button type="button" onclick="changeQty('${item.id}',1)">+</button>
+      </div>
+    </div>
+  `).join("");
+}
 
-  const url = "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(message);
+function changeQty(id,change){
+  if(!cart[id]) return;
+  cart[id].quantity += change;
+  if(cart[id].quantity <= 0) delete cart[id];
+  if(cart[id] && cart[id].quantity > 20) cart[id].quantity = 20;
+  updateCart();
+}
 
-  window.open(url, "_blank");
+function addToCart(id){
+  const service = services.find(item=>item.id===id);
+  if(!service || !service.available_at_launch) return;
+
+  if(!cart[id]) cart[id] = {id:service.id,name:service.name,quantity:0};
+  if(cart[id].quantity < 20) cart[id].quantity++;
+  updateCart();
+
+  document.getElementById("panier").scrollIntoView({behavior:"smooth"});
+}
+
+function renderServices(){
+  const container = document.getElementById("services");
+
+  if(!services.length){
+    container.innerHTML = '<p class="loading">Aucun service disponible pour le moment.</p>';
+    return;
+  }
+
+  container.innerHTML = services.map(service=>{
+    const available = service.available_at_launch === true;
+    const image = serviceImages[service.name] ||
+      "https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg";
+
+    return `
+      <article class="service-card">
+        <img src="${image}" alt="${escapeHTML(service.name)}" loading="lazy">
+        <div class="service-content">
+          <h3>${escapeHTML(service.name)}</h3>
+          <p>${escapeHTML(service.description || "Contactez-nous pour plus d'informations.")}</p>
+          <div class="price">Tarif sur devis</div>
+          <div>
+            <span class="status ${available ? "available":"unavailable"}">
+              ${available ? "Disponible":"Bientôt disponible"}
+            </span>
+          </div>
+          <button class="${available ? "primary":"outline"}"
+            ${available ? "" : "disabled"}
+            onclick="addToCart('${service.id}')">
+            ${available ? "Ajouter au panier":"Indisponible"}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadServices(){
+  const {data,error} = await db
+    .from("velora_service_catalog")
+    .select("id,name,description,available_at_launch,active")
+    .eq("active",true)
+    .order("created_at",{ascending:true});
+
+  if(error){
+    console.error(error);
+    document.getElementById("services").innerHTML =
+      '<p class="loading">Impossible de charger les services. Veuillez réessayer plus tard.</p>';
+    return;
+  }
+
+  services = data || [];
+  renderServices();
+}
+
+document.getElementById("orderForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const items = Object.values(cart);
+  if(!items.length){
+    showMessage("orderMessage","Ajoutez au moins un service disponible dans votre panier.");
+    document.getElementById("boutique").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  const button = document.getElementById("submitOrder");
+  button.disabled = true;
+  button.textContent = "Enregistrement en cours...";
+  showMessage("orderMessage","Veuillez patienter...");
+
+  const payload = {
+    p_customer_name:document.getElementById("customerName").value.trim(),
+    p_phone:document.getElementById("phone").value.trim(),
+    p_neighborhood:document.getElementById("neighborhood").value.trim(),
+    p_service_address:document.getElementById("address").value.trim() || null,
+    p_requested_date:document.getElementById("date").value || null,
+    p_requested_time:document.getElementById("time").value || null,
+    p_notes:document.getElementById("notes").value.trim() || null,
+    p_items:items.map(item=>({
+      service_id:item.id,
+      quantity:item.quantity
+    }))
+  };
+
+  try{
+    const {data,error} = await db.rpc("create_velora_order",payload);
+    if(error) throw error;
+
+    const order = Array.isArray(data) ? data[0] : data;
+    if(!order || !order.order_reference || !order.tracking_code){
+      throw new Error("La commande a été traitée, mais les informations de suivi n'ont pas été reçues. Contactez VELORA.");
+    }
+
+    document.getElementById("orderReference").textContent = order.order_reference;
+    document.getElementById("trackingCode").textContent = order.tracking_code;
+    document.getElementById("orderResult").style.display = "block";
+    showMessage("orderMessage","Votre demande a bien été enregistrée.");
+
+    const message =
+`Bonjour VELORA,
+
+Je viens d'envoyer une demande sur votre site.
+
+Référence : ${order.order_reference}
+Nom : ${payload.p_customer_name}
+Téléphone : ${payload.p_phone}
+Quartier : ${payload.p_neighborhood}
+
+Services :
+${items.map(item=>`- ${item.name} x ${item.quantity}`).join("\n")}
+
+Merci de me contacter pour confirmer le devis et les modalités.`;
+
+    cart = {};
+    updateCart();
+    this.reset();
+
+    document.getElementById("orderResult").scrollIntoView({behavior:"smooth"});
+    setTimeout(()=>{
+      location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    },1200);
+
+  }catch(error){
+    console.error(error);
+    showMessage("orderMessage",
+      "La demande n'a pas pu être enregistrée : " + (error.message || "erreur inconnue") +
+      ". Vérifiez votre connexion ou contactez-nous sur WhatsApp.");
+  }finally{
+    button.disabled = false;
+    button.textContent = "Envoyer ma demande";
+  }
 });
 
-// Langue française / anglaise
-let currentLanguage = "fr";
+document.getElementById("trackingForm").addEventListener("submit",async function(event){
+  event.preventDefault();
 
-function toggleLanguage() {
-  currentLanguage = currentLanguage === "fr" ? "en" : "fr";
+  const reference = document.getElementById("trackReference").value.trim();
+  const code = document.getElementById("trackCode").value.trim();
+  const result = document.getElementById("trackResult");
 
-  document.documentElement.lang = currentLanguage;
+  result.style.display = "block";
+  result.textContent = "Recherche en cours...";
 
-  document.querySelector(".lang").textContent =
-    currentLanguage === "fr" ? "EN" : "FR";
+  try{
+    const {data,error} = await db.rpc("track_velora_order",{
+      p_reference:reference,
+      p_tracking_code:code
+    });
+    if(error) throw error;
 
-  document.querySelectorAll("[data-fr]").forEach(element => {
-    const translation =
-      element.getAttribute("data-" + currentLanguage);
-
-    if (translation) {
-      if (element.tagName === "OPTION") {
-        element.textContent = translation;
-      } else {
-        element.innerHTML = translation;
-      }
+    const order = Array.isArray(data) ? data[0] : data;
+    if(!order){
+      result.textContent = "Aucune commande trouvée. Vérifiez votre référence et votre code privé.";
+      return;
     }
-  });
+
+    const statuses = {
+      pending:"En attente de confirmation",
+      confirmed:"Confirmée",
+      in_progress:"Nettoyage en cours",
+      completed:"Terminée",
+      cancelled:"Annulée"
+    };
+
+    result.innerHTML =
+      `<strong>Référence :</strong> ${escapeHTML(order.order_reference)}<br>`+
+      `<strong>Statut :</strong> ${escapeHTML(statuses[order.order_status] || order.order_status)}<br>`+
+      `<strong>Date de demande :</strong> ${new Date(order.created_at).toLocaleDateString("fr-FR")}`;
+
+  }catch(error){
+    console.error(error);
+    result.textContent = "Impossible de consulter le suivi pour le moment. Réessayez plus tard.";
+  }
+});
+
+if(!config || !config.supabaseUrl || !config.supabaseKey || !window.supabase){
+  document.getElementById("services").innerHTML =
+    '<p class="loading">Configuration du site incomplète. Contactez le responsable VELORA.</p>';
+  showMessage("orderMessage","La connexion au service de réservation n'est pas configurée.");
+}else{
+  db = window.supabase.createClient(config.supabaseUrl,config.supabaseKey);
+  loadServices();
 }
+
+updateCart();
 </script>
 
 </body>
